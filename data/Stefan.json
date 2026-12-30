@@ -1,0 +1,194 @@
+{
+  "karakter": "Stefan",
+  "favoriIcecek": "Sage Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp3_bugday", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 3 } },
+    { "dugum": "kalp6_tarla", "oncelik": 85, "tekSeferlik": true, "kosul": { "minKalp": 6 } },
+    { "dugum": "kalp9_baba", "oncelik": 90, "tekSeferlik": true, "kosul": { "minKalp": 9 } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "sabah", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "sabah", "minKalp": 2 } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 2 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 3, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["You're new. Are you the one who opened the cafe? Hm. Everyone who sets foot on this soil leaves one day. Let's see how long you stay."],
+      "secenekler": [
+        { "metin": "I came to stay. Do you farm the land?", "hedef": "tanisma_toprak", "iliski": 3 },
+        { "metin": "I expected a warmer welcome.", "hedef": "tanisma_sert", "iliski": -2 },
+        { "metin": "Good luck with the work, I won't keep you.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_toprak",
+      "metinler": ["Forty years now. My father farmed it, and his father before him. The soil doesn't speak with words, it speaks with work. Don't forget that."],
+      "secenekler": [
+        { "metin": "Would you teach me a little?", "hedef": "ogret_red", "iliski": 2 },
+        { "metin": "I won't forget.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "ogret_red",
+      "metinler": ["Last a season first. Then we'll talk."],
+      "secenekler": [{ "metin": "Deal." }]
+    },
+    {
+      "id": "tanisma_sert",
+      "metinler": ["If you want warmth, look to your tea. I'm a farmer, not a host."],
+      "secenekler": [{ "metin": "Fine. Good day." }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": [
+        "What is it?",
+        "I have work to do. Make it short.",
+        "Hm. You again."
+      ],
+      "secenekler": [
+        { "metin": "How's the field doing?", "hedef": "tarla_soru", "iliski": 2 },
+        { "metin": "I just wanted to say hello.", "iliski": 1 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "tarla_soru",
+      "metinler": [
+        "The soil is thirsty. The sky is stingy. Same as always.",
+        "A crop becomes a crop, a man becomes a man. Both take time."
+      ],
+      "secenekler": [
+        { "metin": "Is there anything I can help with?", "hedef": "yardim", "iliski": 3 },
+        { "metin": "Good luck with it.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yardim",
+      "metinler": ["Look after your own field, that's enough. A badly kept field makes its neighbor sick too."],
+      "secenekler": [{ "metin": "You're right, I'll take good care of it.", "iliski": 2 }]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": [
+        "Cafe keeper. The {mevsim} sun isn't bad today.",
+        "Oh, you. I saw your field. Not bad. Not bad at all."
+      ],
+      "secenekler": [
+        { "metin": "Whose mill is that?", "hedef": "degirmen", "iliski": 2, "kosul": { "bayrakYok": "degirmen_anlatildi" } },
+        { "metin": "Is wheat worth planting?", "hedef": "bugday_ipucu", "iliski": 2 },
+        { "metin": "I'll treat you to a {favori} one day.", "iliski": 3 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "degirmen",
+      "metinler": ["The town's. Everyone used to bring their wheat there. Now the sails turn for nothing. If you have wheat, take it there and grind it. The stones are still sharp."],
+      "secenekler": [
+        { "metin": "What can you make from flour?", "hedef": "degirmen_un", "bayrak": "degirmen_anlatildi", "iliski": 2 },
+        { "metin": "I'll stop by sometime.", "bayrak": "degirmen_anlatildi" }
+      ]
+    },
+    {
+      "id": "degirmen_un",
+      "metinler": ["Aren't you the cafe keeper? Cookies, cakes, buns. Nobody comes back to a cafe that serves nothing with the tea."],
+      "secenekler": [{ "metin": "I'll keep it in mind, thanks.", "iliski": 1 }]
+    },
+    {
+      "id": "bugday_ipucu",
+      "metinler": ["Two bundles of wheat make a bag of flour. The seeds are cheap at the market. Sow in early summer and wait patiently."],
+      "secenekler": [{ "metin": "Thanks, Stefan.", "iliski": 1 }]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": [
+        "Come sit for a while. My feet have taken root in the soil anyway.",
+        "You've been a good neighbor, cafe keeper. I don't say that to many people."
+      ],
+      "secenekler": [
+        { "metin": "Tell me a little about your father.", "hedef": "baba_sohbet", "iliski": 2, "kosul": { "bayrakVar": "baba_anlatti" } },
+        { "metin": "How will the harvest be this year?", "hedef": "hasat_tahmin", "iliski": 2 },
+        { "metin": "It's good to see you.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "hasat_tahmin",
+      "metinler": ["If the rain falls when it should, it'll be plentiful. If not, we'll drink more of your tea."],
+      "secenekler": [{ "metin": "Then I win either way.", "iliski": 2 }]
+    },
+    {
+      "id": "baba_sohbet",
+      "metinler": ["My father carried the stones of that mill. On his back. Sometimes I think I hear him in the sound of the sails."],
+      "secenekler": [{ "metin": "That's a beautiful memory.", "iliski": 2 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Rain. Good. Let the soil drink. Don't forget to water either, though today the sky is working for you."],
+      "secenekler": [
+        { "metin": "You seem to like the rain.", "hedef": "yagmur_sev", "iliski": 2 },
+        { "metin": "Get home before you're soaked.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yagmur_sev",
+      "metinler": ["A farmer who doesn't love rain is like a merchant who doesn't love money. He's lying."],
+      "secenekler": [{ "metin": "I'm taking note of that.", "iliski": 1 }]
+    },
+    {
+      "id": "sabah",
+      "metinler": ["I get up before the sun. So you're an early riser too. Hm. That's good."],
+      "secenekler": [
+        { "metin": "I check the field before opening the cafe.", "iliski": 3 },
+        { "metin": "Actually, I couldn't sleep.", "hedef": "sabah_uyku", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "sabah_uyku",
+      "metinler": ["Drink chamomile. Or work in the field. Either will put you to sleep."],
+      "secenekler": [{ "metin": "I'll try the field.", "iliski": 1 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["In winter the soil sleeps. I can't. I sharpen the tools, I count the seeds. Waiting is part of the work too."],
+      "secenekler": [{ "metin": "I should learn patience from you.", "iliski": 3 }]
+    },
+    {
+      "id": "kalp3_bugday",
+      "metinler": ["Wait. Take this. Wheat seed left over from last harvest. It bothers me to see empty space in your field. Plant it, grind it, make something."],
+      "secenekler": [
+        { "metin": "Stefan... thank you!", "esya": "Wheat", "esyaAdet": 4, "iliski": 3, "bayrak": "bugday_hediye" },
+        { "metin": "What do you want in return?", "hedef": "kalp3_karsilik", "esya": "Wheat", "esyaAdet": 4, "bayrak": "bugday_hediye" }
+      ]
+    },
+    {
+      "id": "kalp3_karsilik",
+      "metinler": ["Bring me the first cookie. That's all."],
+      "secenekler": [{ "metin": "I promise.", "iliski": 2 }]
+    },
+    {
+      "id": "kalp6_tarla",
+      "metinler": ["I've been watching your field. Straight rows, clean soil. My father used to say the soil respects those who respect it. You do."],
+      "secenekler": [
+        { "metin": "Coming from you, that means a lot.", "iliski": 4 },
+        { "metin": "It's all thanks to your advice.", "iliski": 4 }
+      ]
+    },
+    {
+      "id": "kalp9_baba",
+      "metinler": ["When my father died, I didn't talk to anyone in this town. For years. Then you came along, the same cafe every day, the same tea. You get used to it. Thank you, my friend."],
+      "secenekler": [
+        { "metin": "I've gotten used to you too, Stefan. My door is always open.", "iliski": 5, "bayrak": "baba_anlatti" }
+      ]
+    },
+    {
+      "id": "siparis",
+      "metinler": [
+        "One {icecek}. Plain. No frills.",
+        "{icecek}. Make it hot."
+      ],
+      "secenekler": []
+    }
+  ]
+}

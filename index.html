@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Glory Lavender Brew</title>
+<meta name="description" content="A cozy 3D cafe game: grow herbs, brew tea and get to know the town.">
+<meta name="theme-color" content="#4a3466">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="vendor/three.min.js">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="labels"></div>
+
+<main id="title">
+  <h1><img src="icons/logo.png" alt="Glory Lavender Brew" width="1200" height="348"></h1>
+  <div id="load"><p>Setting the tables</p><div class="bar"><i></i></div></div>
+  <div id="menu" hidden>
+    <button id="btn-continue" class="main big" hidden>Continue</button>
+    <button id="btn-new" class="big">New game</button>
+  </div>
+  <form id="create" hidden>
+    <div class="who">
+      <button type="button" id="prev" aria-label="Previous character">&lsaquo;</button>
+      <canvas id="avatar" width="300" height="400"></canvas>
+      <button type="button" id="next" aria-label="Next character">&rsaquo;</button>
+    </div>
+    <label>Your name <input id="pname" maxlength="16" autocomplete="off" placeholder="Barista"></label>
+    <p id="overwrite" class="muted" hidden>Starting a new game replaces your saved one.</p>
+    <button class="main big">Open the cafe</button>
+    <button type="button" id="btn-back" class="plain">Back</button>
+  </form>
+</main>
+
+<div id="hud" hidden>
+  <div id="status">
+    <canvas id="map" width="240" height="240" aria-label="Map"></canvas>
+    <div class="info"><b id="clock"></b><span id="date"></span><span class="purse"><span class="coin"></span><b id="gold"></b></span></div>
+  </div>
+  <div id="quest"></div>
+  <div id="tools"><button id="btn-build">Build <kbd>B</kbd></button><button id="btn-journal">Journal <kbd>J</kbd></button></div>
+  <div id="tray"></div>
+  <button id="prompt" hidden></button>
+  <div id="stick"><i></i></div>
+</div>
+
+<div id="build" hidden></div>
+<div id="dialogue" hidden role="dialog" aria-label="Conversation"><div class="who"></div><p class="text"></p><div class="opts"></div></div>
+<div id="shade" hidden></div>
+<div id="panel" tabindex="-1" hidden role="dialog" aria-modal="true"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="fade"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

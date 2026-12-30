@@ -1,0 +1,161 @@
+{
+  "karakter": "Gracie",
+  "favoriIcecek": "Chamomile Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp4_defter", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 4 } },
+    { "dugum": "kalp7_kesif", "oncelik": 85, "tekSeferlik": true, "kosul": { "minKalp": 7 } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "sabah", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "sabah" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["Hi, hi! I'm Gracie, a plant researcher! I came to document the flora of this valley and, would you believe it, the oil content of the lavender here is fifteen percent higher than normal! Sorry, I got excited. You're the one who opened the cafe, right?"],
+      "secenekler": [
+        { "metin": "Yes! I'd love to learn everything about plants.", "hedef": "tanisma_herbaryum", "iliski": 3 },
+        { "metin": "Oil content? Is that a good thing?", "hedef": "tanisma_yag", "iliski": 2 },
+        { "metin": "Nice to meet you, Gracie.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_herbaryum",
+      "metinler": ["Wonderful! Then you should keep a herbarium! Note down every plant, its taste, its benefits. Whenever you find something new it goes into the book, and you'll see how much you've discovered. Press H, your book is always with you!"],
+      "secenekler": [{ "metin": "I'll start right away!", "iliski": 2, "bayrak": "herbaryum_ogretti" }]
+    },
+    {
+      "id": "tanisma_yag",
+      "metinler": ["Very good! It means a stronger aroma and a more calming tea. Perfect news for your cafe!"],
+      "secenekler": [{ "metin": "Then I should plant lavender.", "iliski": 2 }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": [
+        "Oh, hello! I'm drying a sample right now, my hands are a bit muddy.",
+        "Hi! Sorry, I was taking notes."
+      ],
+      "secenekler": [
+        { "metin": "Which plant are you studying?", "hedef": "inceleme", "iliski": 3 },
+        { "metin": "Could you give me a tip about the herbarium?", "hedef": "ipucu", "iliski": 2 },
+        { "metin": "I won't keep you busy." }
+      ]
+    },
+    {
+      "id": "inceleme",
+      "metinler": [
+        "Linden! When you dry the flowers, the aroma doubles. Perfect for a cold.",
+        "Sage. In ancient times they called it the sacred herb. It's believed to strengthen memory.",
+        "Chamomile. The humblest-looking plant, but nothing calms the nerves better. My favorite!"
+      ],
+      "secenekler": [
+        { "metin": "Fascinating, tell me more!", "iliski": 3 },
+        { "metin": "I'm noting that in my herbarium.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "ipucu",
+      "metinler": [
+        "Growing each plant on the farm unlocks a new entry. But remember: the flour and desserts you make at the mill go into the book too!",
+        "If you see a seed on the market you haven't tried yet, buy it! Undiscovered entries are waiting in the book as question marks.",
+        "Wheat! Everyone forgets about it. If you become friends with Stefan, maybe he'll give you some seeds."
+      ],
+      "secenekler": [{ "metin": "Thanks, Gracie!", "iliski": 1 }]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": [
+        "Oh, perfect timing! I discovered something!",
+        "Hello! How's your herbarium coming along? How many pages have you filled?"
+      ],
+      "secenekler": [
+        { "metin": "What did you discover?", "hedef": "kesif", "iliski": 2 },
+        { "metin": "Why did you actually come to this town?", "hedef": "neden_geldi", "iliski": 2 },
+        { "metin": "I need another tip.", "hedef": "ipucu", "iliski": 1 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "kesif",
+      "metinler": [
+        "I tried lavender and linden in the same teapot. The taste was a disaster! But the smell was incredible. Science is like that sometimes.",
+        "There's a wild kind of thyme north of the mill. I haven't even named it yet!"
+      ],
+      "secenekler": [
+        { "metin": "A failed experiment is still a result.", "iliski": 2 },
+        { "metin": "Let's name it together!", "iliski": 3 }
+      ]
+    },
+    {
+      "id": "neden_geldi",
+      "metinler": ["At university, everyone said this valley was ordinary. I didn't believe them. There's no such thing as ordinary, only things nobody has looked at closely enough."],
+      "secenekler": [{ "metin": "Julian said something similar.", "iliski": 2 }]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": [
+        "My favorite research partner!",
+        "Hey! Anything new in your book? Come on, show me!"
+      ],
+      "secenekler": [
+        { "metin": "I made a new dessert and added it to the herbarium.", "hedef": "tatli_tepki", "iliski": 2 },
+        { "metin": "How's your paper going?", "hedef": "makale", "iliski": 2, "kosul": { "bayrakVar": "makale_ortak" } },
+        { "metin": "I'd love to go plant hunting with you.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "tatli_tepki",
+      "metinler": ["I need to test it scientifically. Which means I need to eat it. Purely for science, of course!"],
+      "secenekler": [{ "metin": "Of course, purely for science.", "iliski": 2 }]
+    },
+    {
+      "id": "makale",
+      "metinler": ["The reviewers' notes are in! They loved the section on local tea culture. Which means your cafe!"],
+      "secenekler": [{ "metin": "We're getting famous!", "iliski": 2 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Rain! The snails come out, the mushrooms come out, the scents get stronger. A holiday for a researcher!"],
+      "secenekler": [
+        { "metin": "So you don't mind getting wet.", "iliski": 2 },
+        { "metin": "Come to the cafe afterwards, a hot {favori} will be waiting for you.", "iliski": 3 }
+      ]
+    },
+    {
+      "id": "sabah",
+      "metinler": ["Good morning! With the morning dew, the leaves are at their freshest. The best time to collect samples!"],
+      "secenekler": [{ "metin": "I admire your energy.", "iliski": 2 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Summer! Lavender, chamomile, linden... they're all blooming at once. I can't keep up with my notebook!"],
+      "secenekler": [{ "metin": "I can't keep up with my field either!", "iliski": 2 }]
+    },
+    {
+      "id": "kalp4_defter",
+      "metinler": ["Here, this is a page from my old field notebook. It has notes on the plants that sell well at the market. Maybe it'll come in handy!"],
+      "secenekler": [
+        { "metin": "Thanks, Gracie!", "altin": 30, "iliski": 3, "bayrak": "defter_hediye" }
+      ]
+    },
+    {
+      "id": "kalp7_kesif",
+      "metinler": ["I have a favor to ask. I'm writing a paper on the tea culture of the valley. I'd like to include your cafe and your recipes. Would you be my co-author?"],
+      "secenekler": [
+        { "metin": "I'd be honored!", "iliski": 5, "bayrak": "makale_ortak" },
+        { "metin": "Just mentioning the cafe's name is enough.", "iliski": 3, "bayrak": "makale_ortak" }
+      ]
+    },
+    {
+      "id": "siparis",
+      "metinler": [
+        "Could I have a {icecek}? I'll note down the brewing time too, sorry!",
+        "{icecek}, please! I was out in the field for three hours today."
+      ],
+      "secenekler": []
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "karakter": "Conrad",
+  "favoriIcecek": "Linden Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp3_deniz", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 3 } },
+    { "dugum": "kalp6_firtina", "oncelik": 85, "tekSeferlik": true, "kosul": { "minKalp": 6 } },
+    { "dugum": "kalp9_tekne", "oncelik": 90, "tekSeferlik": true, "kosul": { "minKalp": 9 } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "gece", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "gece", "minKalp": 3 } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 2 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 3, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["What? No fish. The nets came back empty today. Who are you?"],
+      "secenekler": [
+        { "metin": "I opened the cafe. I wanted to invite you for tea.", "hedef": "tanisma_cay", "iliski": 2 },
+        { "metin": "I just wanted to meet you.", "hedef": "tanisma_red", "iliski": 1 },
+        { "metin": "There's no need to be rude.", "iliski": -2 }
+      ]
+    },
+    {
+      "id": "tanisma_cay",
+      "metinler": ["Tea. Hm. Flowery, fancy stuff like city folk drink? I like mine strong and dark."],
+      "secenekler": [
+        { "metin": "Try linden one day. It helps in a cold wind.", "iliski": 3 },
+        { "metin": "We have every kind.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_red",
+      "metinler": ["There, we've met. Conrad. Fisherman. Done."],
+      "secenekler": [{ "metin": "Alright. Good fishing." }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": ["Hm.", "You again?", "Gathering the nets. Later."],
+      "secenekler": [
+        { "metin": "How was the catch today?", "hedef": "av", "iliski": 2 },
+        { "metin": "The wind is harsh, aren't you cold?", "hedef": "ruzgar", "iliski": 2 },
+        { "metin": "I'll leave you be." }
+      ]
+    },
+    {
+      "id": "av",
+      "metinler": [
+        "Bad. The sea's in a mood.",
+        "Three crates. Not bad. But last year it was five.",
+        "The gulls found the school before me. Always the same."
+      ],
+      "secenekler": [
+        { "metin": "Tomorrow will be better.", "iliski": 1 },
+        { "metin": "Let me buy you a tea to cheer you up.", "iliski": 3 }
+      ]
+    },
+    {
+      "id": "ruzgar",
+      "metinler": ["Thirty years I've been out in this wind. I've forgotten what cold feels like. But... something hot wouldn't hurt."],
+      "secenekler": [{ "metin": "There's linden tea ready at the cafe.", "iliski": 3 }]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": ["You. Sit down.", "Cafe keeper. The sea is calm today."],
+      "secenekler": [
+        { "metin": "Why do you love the sea so much?", "hedef": "deniz_sev", "iliski": 2 },
+        { "metin": "Would you teach me to fish?", "hedef": "ogret", "iliski": 2 },
+        { "metin": "You're in a good mood today.", "hedef": "keyif", "iliski": 1 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "deniz_sev",
+      "metinler": ["The sea doesn't lie. If a storm is coming, it comes. It doesn't smile at you and talk behind your back like people do."],
+      "secenekler": [
+        { "metin": "I don't lie either.", "iliski": 2 },
+        { "metin": "Not everyone is like that, though.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "ogret",
+      "metinler": ["Patience first. Then patience. Then a bit more patience. Casting the net is easy, waiting is hard. You brew tea, you know about waiting."],
+      "secenekler": [{ "metin": "So brewing and fishing are the same thing.", "iliski": 2 }]
+    },
+    {
+      "id": "keyif",
+      "metinler": ["Good mood? Hm. Maybe. Your linden tea isn't bad. But don't tell anyone."],
+      "secenekler": [{ "metin": "Your secret is safe with me.", "iliski": 2 }]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": ["Hey, cafe keeper! Come here.", "My friend. I saved the best fish for you today."],
+      "secenekler": [
+        { "metin": "When will I see your boat?", "hedef": "tekne_davet", "iliski": 2, "kosul": { "bayrakVar": "tekne_soz" } },
+        { "metin": "You didn't used to be this chatty!", "hedef": "degisim", "iliski": 2 },
+        { "metin": "It's good to see you, Conrad.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "tekne_davet",
+      "metinler": ["When the weather's good. Early in the morning. I'll bring breakfast, you bring the tea."],
+      "secenekler": [{ "metin": "It's a deal.", "iliski": 1 }]
+    },
+    {
+      "id": "degisim",
+      "metinler": ["You changed me. The same greeting every day, the same tea. You get used to it. Like the sea. The waves soften the rock, but slowly."],
+      "secenekler": [{ "metin": "That's a beautiful comparison.", "iliski": 2 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["A storm's coming. I tied up the boat. No going out to sea today. Is your cafe open?"],
+      "secenekler": [
+        { "metin": "Always open for you. A hot {favori} is waiting.", "iliski": 4 },
+        { "metin": "It's open, but it's crowded.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "gece",
+      "metinler": ["At night the sea speaks differently. If you listen, you understand."],
+      "secenekler": [{ "metin": "Let's listen together one night.", "iliski": 3 }]
+    },
+    {
+      "id": "kalp3_deniz",
+      "metinler": ["My father was a fisherman too. He was lost in a storm. The boat came back, he didn't. I haven't talked to people much since that day. I don't know why I told you."],
+      "secenekler": [
+        { "metin": "Thank you for telling me. I'm so sorry.", "iliski": 4, "bayrak": "baba_hikaye" },
+        { "metin": "You can tell me more, if you want.", "iliski": 3, "bayrak": "baba_hikaye" }
+      ]
+    },
+    {
+      "id": "kalp6_firtina",
+      "metinler": ["I took shelter in your cafe during the last storm, remember? That night, for the first time, I wasn't afraid of the storm. Hot tea, quiet voices. I didn't think about the night my father died. Thank you."],
+      "secenekler": [
+        { "metin": "The cafe is your home too, Conrad.", "iliski": 5 },
+        { "metin": "I'll be waiting for you every storm.", "iliski": 5 }
+      ]
+    },
+    {
+      "id": "kalp9_tekne",
+      "metinler": ["I want to rename my boat. It's had no name for years. What should we call it? The only thing that came to mind was your cafe's name."],
+      "secenekler": [
+        { "metin": "Call it Lavender. A little piece of field out at sea.", "iliski": 5, "bayrak": "tekne_soz" },
+        { "metin": "Name it after your father.", "iliski": 5, "bayrak": "tekne_soz" }
+      ]
+    },
+    {
+      "id": "siparis",
+      "metinler": ["{icecek}. Quick.", "One {icecek}. Hot. Very hot."],
+      "secenekler": []
+    }
+  ]
+}

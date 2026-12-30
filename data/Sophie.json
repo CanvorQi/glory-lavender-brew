@@ -1,0 +1,179 @@
+{
+  "karakter": "Sophie",
+  "favoriIcecek": "Lavender Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp7_ders", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 7 } },
+    { "dugum": "kalp9_mektup", "oncelik": 85, "tekSeferlik": true, "kosul": { "minKalp": 9 } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "aksam", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "aksam" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["Hello! I'm Sophie, the town's teacher. My students keep talking about your cafe, so I got curious! You're new here, aren't you? Guess what? I can teach you all the tricks of the town and of your trade!"],
+      "secenekler": [
+        { "metin": "That would be great! Where should I start?", "hedef": "rehber", "iliski": 3 },
+        { "metin": "I'd rather figure things out myself.", "hedef": "tanisma_kesif", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_kesif",
+      "metinler": ["The best way to learn! But if you get stuck, come find me, okay? A teacher never retires!"],
+      "secenekler": [{ "metin": "Deal." }]
+    },
+    {
+      "id": "rehber",
+      "metinler": ["Which lesson would you like? Go on, pick one!"],
+      "secenekler": [
+        { "metin": "Brewing tea", "hedef": "ders_demleme", "iliski": 1 },
+        { "metin": "The farm and seeds", "hedef": "ders_tarla", "iliski": 1 },
+        { "metin": "The mill and desserts", "hedef": "ders_degirmen", "iliski": 1 },
+        { "metin": "Making friends in town", "hedef": "ders_dostluk", "iliski": 1 },
+        { "metin": "The Herbarium", "hedef": "ders_herbaryum", "iliski": 1 },
+        { "metin": "That's enough for now, thanks!" }
+      ]
+    },
+    {
+      "id": "ders_demleme",
+      "metinler": ["Lesson one: right-click the tea brewer and pick one of the herbs in your inventory. When it's done, a cup appears on top of the machine. Pick it up with E, then look at a customer waiting for their order and press E again. Easy, right?"],
+      "secenekler": [
+        { "metin": "Another topic!", "hedef": "rehber" },
+        { "metin": "Got it, thanks!" }
+      ]
+    },
+    {
+      "id": "ders_tarla",
+      "metinler": ["Lesson two: left-click an empty patch of soil on the farm and pick a seed from your inventory. When the plant has grown, click it again to harvest. If you have no seeds, you can buy them at the market. Remember: one seed gives more than one crop!"],
+      "secenekler": [
+        { "metin": "Another topic!", "hedef": "rehber" },
+        { "metin": "Got it, thanks!" }
+      ]
+    },
+    {
+      "id": "ders_degirmen",
+      "metinler": ["Lesson three: walk up to the mill and right-click it. Grind wheat into flour, then mix flour with herbs to make desserts. Production keeps going while you do other things. Customers sometimes want a dessert with their drink; if you have one in your inventory it's served automatically and you earn extra!"],
+      "secenekler": [
+        { "metin": "Another topic!", "hedef": "rehber" },
+        { "metin": "Got it, thanks!" }
+      ]
+    },
+    {
+      "id": "ders_dostluk",
+      "metinler": ["Lesson four: talk to people every day, bring them their orders, listen to them. As the hearts go up, they'll open up to you and sometimes even give you gifts. But careful, rude answers break hearts!"],
+      "secenekler": [
+        { "metin": "Another topic!", "hedef": "rehber" },
+        { "metin": "Got it, thanks!" }
+      ]
+    },
+    {
+      "id": "ders_herbaryum",
+      "metinler": ["Lesson five: the H key opens your herbarium. Every herb, flour or dessert that enters your inventory for the first time is recorded there. The entries with question marks are waiting for you. Ask Gracie and she'll give you hints too!"],
+      "secenekler": [
+        { "metin": "Another topic!", "hedef": "rehber" },
+        { "metin": "Got it, thanks!" }
+      ]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": ["Hello! I'm grading homework right now, but I always have time for you.", "Hi! The students were so naughty today, ugh!"],
+      "secenekler": [
+        { "metin": "Could you give me another lesson?", "hedef": "rehber", "iliski": 2 },
+        { "metin": "What did the students do?", "hedef": "yaramaz", "iliski": 3 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "yaramaz",
+      "metinler": ["They drew a giant teacup on the blackboard and wrote the cafe's name under it! I couldn't even be angry, they drew it so nicely."],
+      "secenekler": [{ "metin": "Invite them all to the cafe, the cookies are on me!", "iliski": 3 }]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": ["Hey! Guess what I learned today?", "Hello, my dear student! Just kidding."],
+      "secenekler": [
+        { "metin": "What did you learn?", "hedef": "bilgi", "iliski": 2 },
+        { "metin": "Another lesson, please!", "hedef": "rehber", "iliski": 1 },
+        { "metin": "Why did you choose to become a teacher?", "hedef": "neden_ogretmen", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "bilgi",
+      "metinler": [
+        "The word lavender comes from a Latin word meaning to wash! The Romans used to put it in their bath water.",
+        "A linden tree can live for a thousand years! The tree in the town square may have seen my grandfather's grandfather.",
+        "Millstones have to be re-dressed every year, or the flour comes out coarse. I should ask Walter about that!"
+      ],
+      "secenekler": [
+        { "metin": "Wow, I didn't know that!", "iliski": 2 },
+        { "metin": "I learn so much from you.", "iliski": 3 }
+      ]
+    },
+    {
+      "id": "neden_ogretmen",
+      "metinler": ["That light that appears in someone's eyes the moment they understand something... There's nothing more beautiful in the world. You must see that light too, when you give a customer just the right tea."],
+      "secenekler": [{ "metin": "Yes, I know that moment well.", "iliski": 3 }]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": ["My favorite neighbor! I have so much to tell you!", "There's the best student in town!"],
+      "secenekler": [
+        { "metin": "Today you learn and I teach: I made a new dessert!", "hedef": "tatli", "iliski": 2 },
+        { "metin": "Another lesson, please!", "hedef": "rehber", "iliski": 1 },
+        { "metin": "It's good to see you, Sophie.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "tatli",
+      "metinler": ["Really?! Give me the recipe, let's make it with the students! Sorry, teacher mode again. Let me taste it first!"],
+      "secenekler": [{ "metin": "I'll bring a plate tomorrow.", "iliski": 2 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["On rainy days I put the textbooks away and read stories to the kids. Come by one day and tell them about the cafe!"],
+      "secenekler": [
+        { "metin": "I'd love to!", "iliski": 3 },
+        { "metin": "I can't leave the cafe, but you can bring the kids!", "iliski": 3 }
+      ]
+    },
+    {
+      "id": "aksam",
+      "metinler": ["School's over, homework's graded, time for a cup of {favori}! My favorite moment of the day."],
+      "secenekler": [{ "metin": "You've earned it!", "iliski": 2 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["Winter break is coming! I'm going to teach the kids about winter fruits and plants. Could I borrow a few pages from your herbarium?"],
+      "secenekler": [{ "metin": "Of course, they're all yours.", "iliski": 3 }]
+    },
+    {
+      "id": "kalp7_ders",
+      "metinler": ["I have an idea! What if we held a lesson for the kids at the cafe? You could show them how tea is grown, brewed and served. A real business, a real lesson!"],
+      "secenekler": [
+        { "metin": "Great idea, whenever you like!", "iliski": 5, "bayrak": "kafe_dersi" },
+        { "metin": "I'm excited already!", "iliski": 5, "bayrak": "kafe_dersi" }
+      ]
+    },
+    {
+      "id": "kalp9_mektup",
+      "metinler": ["The kids wrote you a letter. Shall I read it? Dear cafe keeper, your teas are lovely and your cookies are even lovelier. When we grow up we want to be like you... Sorry, I'm tearing up."],
+      "secenekler": [
+        { "metin": "I'm going to hang this letter on the cafe wall.", "iliski": 5 },
+        { "metin": "This cafe wouldn't be complete without them.", "iliski": 5 }
+      ]
+    },
+    {
+      "id": "siparis",
+      "metinler": [
+        "Hello! Could I have a {icecek}? Guess why? Because I've earned it!",
+        "A {icecek}, please! I graded thirty assignments, my brain has melted."
+      ],
+      "secenekler": []
+    }
+  ]
+}

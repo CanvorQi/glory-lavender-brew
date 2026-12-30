@@ -1,0 +1,174 @@
+{
+  "karakter": "Julian",
+  "favoriIcecek": "Lavender Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp4_eskiz", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 4 } },
+    { "dugum": "kalp7_tablo", "oncelik": 85, "tekSeferlik": true, "kosul": { "minKalp": 7 } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "gece", "oncelik": 25, "gunlukTek": true, "kosul": { "zaman": "gece" } },
+    { "dugum": "sonbahar", "oncelik": 20, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["...Ah. Sorry. I was looking at the way the light hits that roof. Somewhere between lilac and ash. You're... the one who opened the cafe. I'm Julian."],
+      "secenekler": [
+        { "metin": "Are you a painter?", "hedef": "tanisma_ressam", "iliski": 3 },
+        { "metin": "Between lilac and ash? I just see gray.", "hedef": "tanisma_gri", "iliski": 1 },
+        { "metin": "Sorry, I didn't mean to disturb you.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_ressam",
+      "metinler": ["I'm trying to be. Most days I just look. Looking is half of painting, they say."],
+      "secenekler": [{ "metin": "Then there must be a lot of paintings in this town.", "iliski": 2 }]
+    },
+    {
+      "id": "tanisma_gri",
+      "metinler": ["Gray is never just gray. One day you'll see."],
+      "secenekler": [{ "metin": "Maybe you'll show me." }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": [
+        "Hm? Ah. Hello.",
+        "...I was thinking about something just now. Never mind.",
+        "There's a sketch I need to finish before the light changes."
+      ],
+      "secenekler": [
+        { "metin": "What are you drawing?", "hedef": "ne_ciziyorsun", "iliski": 3 },
+        { "metin": "Lovely weather, isn't it?", "hedef": "hava_sohbet", "iliski": 0 },
+        { "metin": "I won't interrupt you." }
+      ]
+    },
+    {
+      "id": "ne_ciziyorsun",
+      "metinler": [
+        "The mill. As the sails turn, their shadow draws lines across the field. Like time.",
+        "The fountain in the square. The color of the water is never the same.",
+        "Your cafe's window. The lamp inside looks so warm in the evenings."
+      ],
+      "secenekler": [
+        { "metin": "I'd love to see it when it's done.", "iliski": 3 },
+        { "metin": "The cafe's window? I'm honored.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "hava_sohbet",
+      "metinler": ["The weather... yes. The weather."],
+      "secenekler": [{ "metin": "Well... good luck with it." }]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": [
+        "Ah, you. The colors are bolder today. Have you noticed?",
+        "Hello. Yesterday I tried to paint the color of your tea. I couldn't."
+      ],
+      "secenekler": [
+        { "metin": "What's your favorite color?", "hedef": "renk", "iliski": 2 },
+        { "metin": "Paint the color of tea?", "hedef": "cay_rengi", "iliski": 2 },
+        { "metin": "Why do you always work alone?", "hedef": "yalniz", "iliski": 1 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "renk",
+      "metinler": ["Lavender. But not fresh, the dried kind. A little faded, a little sad. The color flowers remember."],
+      "secenekler": [{ "metin": "Then I'll bring you a bunch of dried lavender.", "iliski": 3 }]
+    },
+    {
+      "id": "cay_rengi",
+      "metinler": ["Lavender tea isn't purple in the cup, it's something between gold and purple. It changes when the light comes in. Paint can't do that."],
+      "secenekler": [{ "metin": "Maybe one day it will.", "iliski": 2 }]
+    },
+    {
+      "id": "yalniz",
+      "metinler": ["People talk. And while they talk, they don't look. I want to look... But talking with you is different. You're not afraid of silence."],
+      "secenekler": [
+        { "metin": "Silence is a conversation too.", "iliski": 3 },
+        { "metin": "Sometimes talking helps, too.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": [
+        "I was waiting for you. Can I show you something new?",
+        "Everything is a little more beautiful today. Maybe because you came. Or the light. I don't know."
+      ],
+      "secenekler": [
+        { "metin": "Let's see it!", "hedef": "yeni_eser", "iliski": 2 },
+        { "metin": "What inspired you today?", "hedef": "ilham", "iliski": 2 },
+        { "metin": "It's nice spending time with you.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "yeni_eser",
+      "metinler": ["A corner of the field. You planted the rows. I just put down what I saw. But look, the lavender on the far right... I made it a little more purple. So I lied."],
+      "secenekler": [{ "metin": "A beautiful lie.", "iliski": 2 }]
+    },
+    {
+      "id": "ilham",
+      "metinler": ["Stefan's hands this morning. The soil has worked its way into them. No brush could give a texture like that."],
+      "secenekler": [{ "metin": "You should tell him that.", "iliski": 2 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["The rain washes everything, the colors get deeper. I should paint outside today. But the canvas gets wet... A dilemma."],
+      "secenekler": [
+        { "metin": "Paint from the cafe window, you'll stay dry.", "hedef": "yagmur_davet", "iliski": 3 },
+        { "metin": "Painting in the rain must be hard.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yagmur_davet",
+      "metinler": ["...That's a very good idea. The table by the window. And a {favori}. Alright."],
+      "secenekler": [{ "metin": "The table is yours.", "iliski": 2 }]
+    },
+    {
+      "id": "gece",
+      "metinler": ["Is it night already? I didn't notice. The color of the stars... they're not all the same white, did you know?"],
+      "secenekler": [
+        { "metin": "I never noticed.", "hedef": "yildizlar", "iliski": 2 },
+        { "metin": "You should get some sleep, Julian.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yildizlar",
+      "metinler": ["Some are blue, some are orange. From far away they all look the same. Like people."],
+      "secenekler": [{ "metin": "That's a lovely thought.", "iliski": 2 }]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn. The season when my palette is most crowded. Every leaf is a separate argument."],
+      "secenekler": [{ "metin": "Which color is winning this year?", "iliski": 2 }]
+    },
+    {
+      "id": "kalp4_eskiz",
+      "metinler": ["Well... I wanted to give you this. A small sketch. The cafe door, in the morning. I never give my paintings to anyone. But this one... felt like it belonged to you."],
+      "secenekler": [
+        { "metin": "Julian, this is beautiful. I'll hang it on the cafe wall!", "iliski": 4, "bayrak": "eskiz_hediye" },
+        { "metin": "Thank you, I'll keep it safe.", "iliski": 3, "bayrak": "eskiz_hediye" }
+      ]
+    },
+    {
+      "id": "kalp7_tablo",
+      "metinler": ["They want me to open an exhibition. In the city. But if I leave this town... what would I paint? What do you think?"],
+      "secenekler": [
+        { "metin": "Go. The town will wait for you, and so will the cafe.", "iliski": 5, "bayrak": "sergi_git" },
+        { "metin": "Let's hold the exhibition here, at the cafe!", "iliski": 5, "bayrak": "sergi_kafe" }
+      ]
+    },
+    {
+      "id": "siparis",
+      "metinler": [
+        "A {icecek}... I'll look at its color first, then drink it.",
+        "{icecek}, please. Could you put the cup near the window?"
+      ],
+      "secenekler": []
+    }
+  ]
+}

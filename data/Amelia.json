@@ -1,0 +1,172 @@
+{
+  "karakter": "Amelia",
+  "favoriIcecek": "Linden Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp6_onluk", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 6 } },
+    { "dugum": "kalp8_sir", "oncelik": 85, "tekSeferlik": true, "kosul": { "minKalp": 8 } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "aksam", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "aksam" } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "dedikodu", "oncelik": 10, "gunlukTek": true, "kosul": { "minKalp": 5 } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["Oh, you're the one who opened that new cafe, aren't you? Everyone's talking about you, darling! I'm Amelia, the tailor's shop on the square is mine. There's no news in this town that isn't stitched together on my table first."],
+      "secenekler": [
+        { "metin": "Nice to meet you, Amelia! So what are people saying?", "hedef": "tanisma_dedikodu", "iliski": 3 },
+        { "metin": "A tailor, huh? I might need an apron.", "hedef": "tanisma_onluk", "iliski": 3 },
+        { "metin": "I don't really like being talked about.", "hedef": "tanisma_alingan", "iliski": -1 }
+      ]
+    },
+    {
+      "id": "tanisma_dedikodu",
+      "metinler": ["Nothing bad, don't worry! Conrad turned his nose up at your tea, but he turns his nose up at everyone's tea. And Sophie has already told her students all about you."],
+      "secenekler": [
+        { "metin": "How do you think I could win Conrad over?", "hedef": "mert_ipucu", "iliski": 2 },
+        { "metin": "How sweet. Thanks for stopping by.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "mert_ipucu",
+      "metinler": ["Conrad? The way to his heart runs through the sea, darling. When the weather turns, he takes shelter in your cafe. Hand him a hot linden tea then, and the rest will follow."],
+      "secenekler": [{ "metin": "I'll keep that in mind.", "iliski": 1, "bayrak": "mert_ipucu_alindi" }]
+    },
+    {
+      "id": "tanisma_onluk",
+      "metinler": ["A lavender-colored apron with pockets and lace on the sleeves! I can already picture it. Let's get to know each other a little more, then I'll take your measurements."],
+      "secenekler": [{ "metin": "I can't wait!", "iliski": 2 }]
+    },
+    {
+      "id": "tanisma_alingan",
+      "metinler": ["Ah, alright darling, I understand. But keeping a secret in this town is like threading a needle with your eyes closed. You'll get used to it."],
+      "secenekler": [{ "metin": "I'll try." }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": [
+        "Hello. I'm a bit busy today, the orders have piled up.",
+        "Ah, you. Good day."
+      ],
+      "secenekler": [
+        { "metin": "Did I do something to upset you?", "hedef": "barisma", "iliski": 3 },
+        { "metin": "Good luck with the work, Amelia.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "barisma",
+      "metinler": ["Maybe I had a bit of a rough day. Fabric and people both wrinkle sometimes, they need ironing. It's nice of you to ask."],
+      "secenekler": [{ "metin": "Would a {favori} on me iron things out?", "iliski": 3 }]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": [
+        "Darling! I was just thinking of stopping by to see you.",
+        "Hello! Look, a new fabric came in, the color is just like a lavender field."
+      ],
+      "secenekler": [
+        { "metin": "What's new in town?", "hedef": "haberler", "iliski": 2 },
+        { "metin": "How's the shop doing?", "hedef": "dukkan", "iliski": 2 },
+        { "metin": "New desserts are coming to the cafe, just so you know.", "hedef": "tatli", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "haberler",
+      "metinler": [
+        "Julian was at his canvas until dawn again. Melina's tomatoes broke a record this year. And Stefan, well, Stefan is talking to the soil as usual.",
+        "There was hammering from Walter's workshop all night. He's making a surprise for someone, I wonder who?"
+      ],
+      "secenekler": [
+        { "metin": "You really do know everything!", "iliski": 2 },
+        { "metin": "I'm not sure you should be telling me all this.", "iliski": -2 }
+      ]
+    },
+    {
+      "id": "dukkan",
+      "metinler": ["When wedding season comes around, the needle never leaves my hand. But I don't complain, every stitch is a story."],
+      "secenekler": [{ "metin": "I'd love to hear those stories.", "iliski": 3 }]
+    },
+    {
+      "id": "tatli",
+      "metinler": ["Desserts?! If you make something with linden, I'll be your first customer, I promise. Do the old stones at the mill still work, at least?"],
+      "secenekler": [{ "metin": "They do. I'll save the first bun for you.", "iliski": 3 }]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": [
+        "My dear! Come, I have so much to tell you.",
+        "There's my favorite cafe keeper in town!"
+      ],
+      "secenekler": [
+        { "metin": "Go on, what happened?", "hedef": "haberler", "iliski": 2 },
+        { "metin": "How's my apron coming along?", "hedef": "onluk_durum", "iliski": 2, "kosul": { "bayrakVar": "onluk_soz" } },
+        { "metin": "Seeing you always cheers me up.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "onluk_durum",
+      "metinler": ["I embroidered a little lavender on the pocket, don't tell anyone. It'll be ready soon!"],
+      "secenekler": [{ "metin": "It's going to be wonderful!", "iliski": 1 }]
+    },
+    {
+      "id": "dedikodu",
+      "metinler": ["Psst, let me tell you something, but keep it between us... Gracie found a plant she's never seen before behind the mill! She's dying to add it to her herbarium."],
+      "secenekler": [
+        { "metin": "Then I should ask Gracie about it.", "iliski": 1 },
+        { "metin": "You shouldn't tell other people's secrets.", "hedef": "dedikodu_uyari", "iliski": -1 }
+      ]
+    },
+    {
+      "id": "dedikodu_uyari",
+      "metinler": ["You're right, darling... Sometimes my tongue is faster than my scissors. I'll be more careful."],
+      "secenekler": [{ "metin": "It's alright." }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Look at this rain! I got soaked carrying my fabrics inside. I don't know what I'd do in this weather without your linden tea."],
+      "secenekler": [
+        { "metin": "There's always a hot cup at the cafe.", "iliski": 3 },
+        { "metin": "You should get yourself an umbrella.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "aksam",
+      "metinler": ["Once evening comes, my eyes get tired and I can't thread a needle. My favorite hour: pull down the shutters, grab a {favori} and watch the square."],
+      "secenekler": [{ "metin": "Let's watch it together one day.", "iliski": 3 }]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring! Pastel colors, floral dresses, and festival preparations. My favorite season, I'll tell you that right now."],
+      "secenekler": [{ "metin": "I should decorate the cafe with flowers too.", "iliski": 2 }]
+    },
+    {
+      "id": "kalp6_onluk",
+      "metinler": ["Wait, don't move! I've had it in my head for ages: those shoulders, that sleeve length... There, I've got your measurements. I'm going to sew you an apron, and no saying no!"],
+      "secenekler": [
+        { "metin": "Amelia, you didn't have to... Thank you!", "iliski": 4, "bayrak": "onluk_soz" },
+        { "metin": "Make it lavender, though!", "iliski": 4, "bayrak": "onluk_soz" }
+      ]
+    },
+    {
+      "id": "kalp8_sir",
+      "metinler": ["You know, I know everyone's secrets, but nobody ever asks about mine. I never actually wanted to be a tailor. I wanted to design costumes for the theater. In the big city, the curtain, the applause... When my mother fell ill I took over the shop, and I never got to leave."],
+      "secenekler": [
+        { "metin": "It's not too late. Let's organize a theater night in town!", "iliski": 5, "bayrak": "tiyatro_fikri" },
+        { "metin": "Thank you for sharing that with me.", "iliski": 4 }
+      ]
+    },
+    {
+      "id": "siparis",
+      "metinler": [
+        "Darling, could you make me a {icecek}? The needles have riddled my fingers today.",
+        "A {icecek}, please! Nice and hot."
+      ],
+      "secenekler": []
+    }
+  ]
+}

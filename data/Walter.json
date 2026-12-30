@@ -1,0 +1,144 @@
+{
+  "karakter": "Walter",
+  "favoriIcecek": "Sage Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp5_tabure", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 5 } },
+    { "dugum": "kalp8_usta", "oncelik": 85, "tekSeferlik": true, "kosul": { "minKalp": 8 } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "ogle", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "ogle", "minKalp": 3 } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["Walter. Carpenter. If your tables wobble, come to me."],
+      "secenekler": [
+        { "metin": "Did you make the tables in the cafe?", "hedef": "tanisma_masa", "iliski": 3 },
+        { "metin": "You don't talk much, do you?", "hedef": "tanisma_az", "iliski": 1 },
+        { "metin": "Okay, thanks.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_masa",
+      "metinler": ["Three of them. Oak. They'll last forty years. Someone else made the fourth. That one won't last."],
+      "secenekler": [{ "metin": "Then you make the fourth one too.", "iliski": 3 }]
+    },
+    {
+      "id": "tanisma_az",
+      "metinler": ["Words fly away. Wood stays."],
+      "secenekler": [{ "metin": "Well said." }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": ["Hm.", "Hello.", "Got work."],
+      "secenekler": [
+        { "metin": "What are you making?", "hedef": "ne_yapiyor", "iliski": 3 },
+        { "metin": "You look tired.", "hedef": "yorgun", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "ne_yapiyor",
+      "metinler": [
+        "A chair. The legs aren't even. Working on it.",
+        "A door frame. For the mill. The damp rotted it.",
+        "A toy horse. For Sophie's students. Don't tell anyone."
+      ],
+      "secenekler": [
+        { "metin": "Fine work.", "iliski": 2 },
+        { "metin": "I won't tell, don't worry.", "iliski": 2, "bayrak": "sir_tuttu" }
+      ]
+    },
+    {
+      "id": "yorgun",
+      "metinler": ["Been up since five in the morning. Tea would help."],
+      "secenekler": [{ "metin": "Let me brew you a {favori}.", "iliski": 3 }]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": ["Cafe keeper. Are the tables sturdy?", "Hello. Your tea was good yesterday."],
+      "secenekler": [
+        { "metin": "What's your favorite wood?", "hedef": "agac", "iliski": 2 },
+        { "metin": "Would you make shelves for the cafe?", "hedef": "raf", "iliski": 2 },
+        { "metin": "The tables are rock solid, thanks.", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "agac",
+      "metinler": ["Walnut. Heavy, patient. Hard to work. But beautiful when it's done. People are the same."],
+      "secenekler": [{ "metin": "Then you're like walnut.", "iliski": 3 }]
+    },
+    {
+      "id": "raf",
+      "metinler": ["For cookie jars? I'll make them. But the desserts are on you. First plate."],
+      "secenekler": [{ "metin": "Deal!", "iliski": 2, "bayrak": "raf_soz" }]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": ["Come. Sit. I made this stool for you anyway.", "The day gets better when I see you. Did I say that? I did."],
+      "secenekler": [
+        { "metin": "You're very chatty today, Walter!", "hedef": "konuskan", "iliski": 2 },
+        { "metin": "How are the shelves coming along?", "hedef": "raf_durum", "iliski": 2, "kosul": { "bayrakVar": "raf_soz" } },
+        { "metin": "It's nice sitting with you.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "konuskan",
+      "metinler": ["I've gotten used to you. Once you're used to someone, the words come by themselves. Strange."],
+      "secenekler": [{ "metin": "Not strange at all.", "iliski": 2 }]
+    },
+    {
+      "id": "raf_durum",
+      "metinler": ["Just the sanding left. Soon. Get the jars ready."],
+      "secenekler": [{ "metin": "The cookies will be ready.", "iliski": 1 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Rain. Wood swells. Doors jam. Lots of work today."],
+      "secenekler": [
+        { "metin": "Actually, the cafe door is jammed too.", "hedef": "kapi", "iliski": 2 },
+        { "metin": "Good luck with it.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kapi",
+      "metinler": ["Oil the hinge. Plane the bottom corner. If that doesn't work, call me."],
+      "secenekler": [{ "metin": "Thanks, Walter.", "iliski": 1 }]
+    },
+    {
+      "id": "ogle",
+      "metinler": ["Lunch break. Bread, cheese, tea. Nothing else needed."],
+      "secenekler": [{ "metin": "Would you like a cracker with it?", "iliski": 3 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["The workshop is cold in winter. I light the stove with sawdust. Nothing goes to waste."],
+      "secenekler": [{ "metin": "I should do the same at the cafe.", "iliski": 2 }]
+    },
+    {
+      "id": "kalp5_tabure",
+      "metinler": ["Wait. Take this. A stool for behind the counter. You're always on your feet. Your back will hurt."],
+      "secenekler": [
+        { "metin": "Walter... That's so thoughtful. Thank you.", "iliski": 4, "bayrak": "tabure_hediye" }
+      ]
+    },
+    {
+      "id": "kalp8_usta",
+      "metinler": ["My master used to tell me: don't plane against the grain, it'll split. I always planed against it. My life too. You follow the grain. That's why your cafe is solid. I wanted to tell you that."],
+      "secenekler": [
+        { "metin": "That's the nicest compliment I've ever received.", "iliski": 5 },
+        { "metin": "You can learn too. It's never too late.", "iliski": 5 }
+      ]
+    },
+    {
+      "id": "siparis",
+      "metinler": ["{icecek}.", "One {icecek}. Strong."],
+      "secenekler": []
+    }
+  ]
+}

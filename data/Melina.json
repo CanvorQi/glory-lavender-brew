@@ -1,0 +1,151 @@
+{
+  "karakter": "Melina",
+  "favoriIcecek": "Chamomile Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp5_ortaklik", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 5 } },
+    { "dugum": "kalp8_hayal", "oncelik": 85, "tekSeferlik": true, "kosul": { "minKalp": 8 } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "sabah", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "sabah" } },
+    { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["Fresh, fresh, just picked from the branch! Oh, sorry, force of habit. I'm Melina, the greengrocer at the market. So you're our cafe-keeper neighbor! Shopkeepers look out for each other, remember that."],
+      "secenekler": [
+        { "metin": "Nice to meet you! What's at the market?", "hedef": "pazar", "iliski": 3 },
+        { "metin": "Will you give me a discount?", "hedef": "tanisma_indirim", "iliski": 1 },
+        { "metin": "Hello, Melina.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_indirim",
+      "metinler": ["Ha! Haggling on day one! I like you. No discount, but advice is free: buy when it's cheap, sell when it's dear. That's the whole secret of trade."],
+      "secenekler": [{ "metin": "I'll keep that in mind.", "iliski": 2 }]
+    },
+    {
+      "id": "pazar",
+      "metinler": [
+        "Prices change every day, like the wind! When everyone sells lavender, lavender gets cheap. If nobody sells wheat, wheat turns to gold. Keep an eye on it and you'll profit!",
+        "Seed prices are low these days. If your field is empty, now's the perfect time!"
+      ],
+      "secenekler": [
+        { "metin": "Do you think wheat is worth buying?", "hedef": "bugday", "iliski": 2 },
+        { "metin": "Very useful, thanks.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "bugday",
+      "metinler": ["The seeds are cheap, but flour sells high! The mill is waiting for go-getters like you. And if you can make desserts too, oh, it's a gold mine!"],
+      "secenekler": [{ "metin": "I'll do the math.", "iliski": 1 }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": [
+        "Welcome! It's busy with customers today, can we keep it short?",
+        "Hi, hi! I was adjusting the scales."
+      ],
+      "secenekler": [
+        { "metin": "How's the market today?", "hedef": "pazar", "iliski": 3 },
+        { "metin": "Can I help you?", "hedef": "yardim", "iliski": 3 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "yardim",
+      "metinler": ["Help me carry these crates and I'll give you a tip... Oh, thanks! Here's the tip: if customers see a dessert next to their drink, they pay more. Guaranteed!"],
+      "secenekler": [{ "metin": "Good deal!", "iliski": 2 }]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": [
+        "My cafe keeper! How were today's earnings?",
+        "Oh, my favorite neighbor! Come sit, I saved you some fruit."
+      ],
+      "secenekler": [
+        { "metin": "Business is going well!", "hedef": "isler_iyi", "iliski": 2 },
+        { "metin": "How are you always so energetic?", "hedef": "enerji", "iliski": 2 },
+        { "metin": "Give me some market advice.", "hedef": "pazar", "iliski": 1 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "isler_iyi",
+      "metinler": ["That's it! When the shopkeepers smile, the whole town smiles. Shall we celebrate with a {favori}? At your cafe, of course, there's no tea at my till!"],
+      "secenekler": [{ "metin": "It's on me!", "iliski": 3 }]
+    },
+    {
+      "id": "enerji",
+      "metinler": ["I get up at four and go to the wholesaler, then chat with customers all day. Chatting recharges me! Try it one day, you never get tired talking behind the counter."],
+      "secenekler": [{ "metin": "I recharge more by drinking tea.", "iliski": 2 }]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": [
+        "My dear neighbor! I set aside some special goods just for you today!",
+        "Even the crates feel lighter when I see you!"
+      ],
+      "secenekler": [
+        { "metin": "How's our partnership going?", "hedef": "ortaklik_durum", "iliski": 2, "kosul": { "bayrakVar": "ortak" } },
+        { "metin": "Tell me a little about your dreams.", "hedef": "hayal_tekrar", "iliski": 2, "kosul": { "bayrakVar": "hayal_anlatti" } },
+        { "metin": "Chatting with you is always a pleasure.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "ortaklik_durum",
+      "metinler": ["I recommend your cafe to my customers, and they come to me too. Win-win! The smell of your desserts reaches all the way to the market, you know?"],
+      "secenekler": [{ "metin": "We make a great team!", "iliski": 2 }]
+    },
+    {
+      "id": "hayal_tekrar",
+      "metinler": ["A market hall in the big city. A thousand stalls, a thousand voices. But then I think, nobody there would know my name. Here, everyone does."],
+      "secenekler": [{ "metin": "This is where you belong.", "iliski": 2 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Ugh, rain! I need to stretch a tarp over the stall or the customers will run off. Your cafe, though, fills right up on days like this. Lucky you!"],
+      "secenekler": [
+        { "metin": "Let me help you with the tarp.", "iliski": 3 },
+        { "metin": "Send your customers to the cafe and I'll save you some cookies.", "iliski": 3 }
+      ]
+    },
+    {
+      "id": "sabah",
+      "metinler": ["Good morning! I just got back from the wholesaler, everything's covered in dew. The best smell in the morning is fresh vegetables, apart from tea!"],
+      "secenekler": [{ "metin": "Good morning, Melina!", "iliski": 2 }]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn is harvest season, a holiday for the market! Pumpkins, apples, walnuts... Prices drop and there's plenty for everyone."],
+      "secenekler": [{ "metin": "Maybe I should make a pumpkin dessert?", "iliski": 2 }]
+    },
+    {
+      "id": "kalp5_ortaklik",
+      "metinler": ["Here's my idea: I'll recommend your cafe to my customers, and you offer tea to people who shop with me. Shopkeepers sticking together! Let me give you some seed money to start, and no paying it back!"],
+      "secenekler": [
+        { "metin": "Deal, partner!", "altin": 40, "iliski": 4, "bayrak": "ortak" },
+        { "metin": "I can't take the money, but I'm in for the partnership!", "iliski": 5, "bayrak": "ortak" }
+      ]
+    },
+    {
+      "id": "kalp8_hayal",
+      "metinler": ["I haven't told anyone, but one day I want to open my own market hall in the big city. Maybe. Or... maybe here, a little shop next to the cafe. Do you think that's crazy?"],
+      "secenekler": [
+        { "metin": "Not crazy at all. I'll be right there with you.", "iliski": 5, "bayrak": "hayal_anlatti" },
+        { "metin": "Come next to the cafe, we'll grow together!", "iliski": 5, "bayrak": "hayal_anlatti" }
+      ]
+    },
+    {
+      "id": "siparis",
+      "metinler": [
+        "I'll have a {icecek}, neighbor! Cash up front, look!",
+        "{icecek}, please! There's a tip if it's quick, just kidding!"
+      ],
+      "secenekler": []
+    }
+  ]
+}
