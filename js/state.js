@@ -1,5 +1,5 @@
 // All game rules and saved data. No rendering here, so it can be tested in Node (tools/test.mjs).
-import { ITEMS, RECIPES, QUESTS, TOWNSFOLK, FURNITURE, BASE_MENU, ROOMS, SEASONS, DAYS_PER_SEASON, DAY_SECONDS, display, findItem } from './data.js';
+import { ITEMS, RECIPES, QUESTS, TOWNSFOLK, FURNITURE, BASE_MENU, ROOMS, SEASONS, SEASON_INFO, DAYS_PER_SEASON, DAY_SECONDS, CAFE_NAME, display, findItem } from './data.js';
 
 const listeners = {};
 export const on = (ev, fn) => (listeners[ev] ||= []).push(fn);
@@ -12,11 +12,15 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const r1 = v => Math.floor(Math.max(0, v) * 10 + 1e-6) / 10;
 
 export let S = null;
-const SAVE_KEY = 'glory-lavender-brew';
+export const SLOTS = 3;
+export let slot = 1;
+const OLD_KEY = 'glory-lavender-brew', key = n => `glb-save-${n}`;
+const freshDay = () => ({ gold: S.gold, served: 0, sales: 0, tips: 0, left: 0, brewed: 0, harvested: 0, made: 0, quests: [], rel: {} });
 
-export function newGame(name, avatar) {
+export function newGame(name, avatar, cafeName, n = slot) {
+  slot = n;
   S = {
-    v: 1, name, avatar, gold: 100,
+    v: 1, name, avatar, gold: 100, cafeName: cafeName || CAFE_NAME, request: null,
     inv: { lavender: 3, chamomile: 3, linden: 3, sage: 3, wheat: 4 },
     day: 1, season: 0, year: 1, hour: 9, rain: false, rainT: rnd(120, 300),
     market: {}, marketT: 20,
@@ -31,18 +35,43 @@ export function newGame(name, avatar) {
   S.seen = Object.keys(S.inv);
   for (const [id, it] of Object.entries(ITEMS))
     S.market[id] = { p: it.base, supply: irnd(30, 70), demand: irnd(30, 70), hist: [it.base] };
+  S.today = freshDay();
   return S;
 }
-export const hasSave = () => { try { return !!localStorage.getItem(SAVE_KEY); } catch { return false; } };
-export function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); return true; } catch { return false; } }
-const RENAMED = { Burak: 'Julian', Kemal: 'Walter', Mert: 'Conrad' }; // names in older saves
-export function load() {
+// The single save of earlier versions becomes slot 1, once.
+function migrate() {
   try {
-    const d = JSON.parse(localStorage.getItem(SAVE_KEY));
-    if (!d || d.v !== 1) return null;
+    if (localStorage.getItem('glb-migrated')) return;
+    const old = localStorage.getItem(OLD_KEY);
+    if (old && !localStorage.getItem(key(1))) localStorage.setItem(key(1), old);
+    localStorage.setItem('glb-migrated', '1');
+  } catch { /* storage disabled */ }
+}
+const read = n => { try { const d = JSON.parse(localStorage.getItem(key(n))); return d?.v === 1 ? d : null; } catch { return null; } };
+/** One entry per slot: null when empty. */
+export function saves() {
+  migrate();
+  return Array.from({ length: SLOTS }, (_, i) => {
+    const d = read(i + 1);
+    return d && { slot: i + 1, name: d.name, cafe: d.cafeName || CAFE_NAME, date: `${SEASONS[d.season]} ${d.day}, Year ${d.year}`, gold: Math.floor(d.gold), t: d.t || 0 };
+  });
+}
+export const hasSave = () => saves().some(Boolean);
+export const latest = () => saves().filter(Boolean).sort((a, b) => b.t - a.t)[0]?.slot;
+export function save() { try { S.t = Date.now(); localStorage.setItem(key(slot), JSON.stringify(S)); return true; } catch { return false; } }
+export function deleteSave(n) { try { localStorage.removeItem(key(n)); } catch { /* storage disabled */ } }
+const RENAMED = { Burak: 'Julian', Kemal: 'Walter', Mert: 'Conrad' }; // names in older saves
+export function load(n = slot) {
+  migrate();
+  const d = read(n);
+  if (!d) return null;
+  try {
     d.cafe.items = d.cafe.items.filter(i => FURNITURE[i.id]);
     for (const [old, name] of Object.entries(RENAMED)) if (d.rel?.[old]) { d.rel[name] = d.rel[old]; delete d.rel[old]; }
-    return (S = d);
+    d.cafeName ||= CAFE_NAME; d.request ??= null;
+    slot = n; S = d;
+    S.today ||= freshDay();
+    return S;
   } catch { return null; }
 }
 
@@ -91,16 +120,18 @@ function questAbs(goal, v) {
   S.quest.n = v;
   checkQuest();
 }
+// Goals measured from the current state rather than counted
+const ABS = { gold: () => Math.floor(S.gold), discover: () => S.seen.length, cozy: () => cozy(), expand: () => S.cafe.lvl, friend: () => bestFriend() };
 function checkQuest() {
   const q = quest();
   if (S.quest.n >= q.n) {
     S.quest.i++; S.quest.n = 0;
     toast(`Quest complete: ${q.title}${q.gold ? `  +${q.gold} gold` : ''}`);
+    S.today?.quests.push(q.title);
     emit('questDone', q);
     if (q.gold) earn(q.gold);
     const nx = quest(); // goals that may already be satisfied
-    if (nx?.goal === 'gold') questAbs('gold', Math.floor(S.gold));
-    if (nx?.goal === 'discover') questAbs('discover', S.seen.length);
+    if (nx && ABS[nx.goal]) questAbs(nx.goal, ABS[nx.goal]());
     if (nx?.goal === 'open' && S.cafe.ready) progress('open');
   }
   emit('quest');
@@ -148,7 +179,11 @@ export function sell(id, n = 1) {
 
 // ---------- farm ----------
 export const HARVEST = 2;
-export const growRate = id => (ITEMS[id].season === SEASONS[S.season] ? 1.25 : 1) * (S.rain ? 1.25 : 1);
+export const season = () => SEASON_INFO[S.season];
+export const snowing = () => S.rain && S.season === 3;
+export const festival = () => S.day === DAYS_PER_SEASON && season().festival;
+export const isSpecial = id => season().special.includes(id);
+export const growRate = id => (ITEMS[id].season === SEASONS[S.season] ? 1.25 : 1) * (S.rain && !snowing() ? 1.25 : 1) * season().grow;
 export function plant(i, id) {
   const p = S.plots[i];
   if (p.s !== 0 || !['herb', 'grain'].includes(ITEMS[id].kind) || !take(id)) return false;
@@ -159,11 +194,12 @@ export function plant(i, id) {
 export function harvest(i) {
   const p = S.plots[i];
   if (p.s !== 2) return false;
-  const id = p.id;
+  const id = p.id, n = HARVEST + season().harvest;
   S.plots[i] = { s: 0 };
-  give(id, HARVEST);
+  give(id, n);
   stat(id).h++;
-  toast(`+${HARVEST} ${ITEMS[id].name}`);
+  S.today.harvested++;
+  toast(`+${n} ${ITEMS[id].name}`);
   progress('harvest');
   emit('plot', i);
   return true;
@@ -218,19 +254,26 @@ export function fridgeUse(f) {
 // ---------- customers ----------
 export const menu = () => Object.keys(ITEMS).filter(id => ITEMS[id].kind === 'herb' && (BASE_MENU.includes(id) || S.seen.includes(id)));
 export function rollOrder(favorite) {
-  const m = menu();
-  let id = m[Math.floor(Math.random() * m.length)];
-  const fav = findItem(favorite);
+  const m = menu(), pick = a => a[Math.floor(Math.random() * a.length)];
+  let id = pick(m);
+  const fav = findItem(favorite), fest = festival(), specials = m.filter(isSpecial);
+  if (specials.length && Math.random() < 0.3) id = pick(specials);
   if (fav && m.includes(fav) && Math.random() < 0.4) id = fav;
+  if (fest && m.includes(fest.drink) && Math.random() < 0.4) id = fest.drink;
   let dessert = null;
-  if (Math.random() < 0.5) {
+  if (Math.random() < (fest ? 0.75 : 0.5)) {
     const own = Object.keys(S.inv).filter(i => ITEMS[i].kind === 'dessert');
-    if (own.length) dessert = own[Math.floor(Math.random() * own.length)];
+    if (own.length) dessert = pick(own);
   }
-  const chance = [0.25, 0.5, 0.15, 0.05][S.season] * (S.rain ? 0.5 : 1);
+  const chance = season().iced * (S.rain ? 0.5 : 1);
   return { id, iced: S.cafe.items.some(i => i.id === 'fridge') && Math.random() < chance, dessert };
 }
 export const cozy = () => Math.min(20, S.cafe.items.reduce((n, i) => n + (FURNITURE[i.id].cozy || 0), 0));
+/** Price of the drink alone: iced costs more, seasonal specials and festival drinks too, hot drinks in winter. */
+export function drinkPrice(id, iced) {
+  const fest = festival();
+  return ITEMS[id].price * (iced ? 1.3 : season().hot) * (isSpecial(id) ? 1.2 : 1) * (fest && fest.drink === id ? 1.5 : 1);
+}
 export function serve(order) {
   const k = S.tray.findIndex(c => c.id === order.id && !!c.iced === !!order.iced);
   if (k < 0) return false;
@@ -239,15 +282,29 @@ export function serve(order) {
   emit('tray');
   return true;
 }
-export function pay(order, npc) {
-  const base = ITEMS[order.id].price * (order.iced ? 1.3 : 1) + (order.gotDessert ? ITEMS[order.dessert].price : 0);
+/** mood: share of their patience left when served (0..1); without it there is no tip. */
+export function pay(order, npc, mood) {
+  const base = drinkPrice(order.id, order.iced) + (order.gotDessert ? ITEMS[order.dessert].price : 0);
   const total = Math.round(base * (1 + cozy() / 100));
+  const tip = mood === undefined ? 0 : Math.round(base * (0.3 * mood + (order.gotDessert ? 0.05 : 0)) * (festival() ? 2 : 1));
+  order.tip = tip;
   S.served++;
-  if (npc) addPoints(npc, 3, false);
+  const t = S.today; t.served++; t.sales += total + tip; t.tips += tip;
+  if (npc) addPoints(npc, mood === undefined || mood > 0.5 ? 3 : mood > 0.2 ? 2 : 1, false);
   progress('serve');
-  earn(total);
+  if (tip) progress('tips', tip);
+  if (order.iced) progress('iced');
+  if (order.gotDessert) progress('dessert');
+  if (isSpecial(order.id)) progress('special');
+  if (festival()) progress('festival');
+  earn(total + tip);
   emit('paid');
-  return total;
+  return total + tip;
+}
+/** A guest who gave up waiting. Townsfolk take it a little personally. */
+export function walkedOut(npc) {
+  S.today.left++;
+  if (npc) addPoints(npc, -2, false);
 }
 
 // ---------- cafe ----------
@@ -272,6 +329,7 @@ export function place(it) {
   if (!spend(costOf(it.id))) { toast('Not enough gold'); return false; }
   S.cafe.items.push(it);
   checkReady();
+  questAbs('cozy', cozy());
   emit('cafe');
   return true;
 }
@@ -297,6 +355,7 @@ export function expand() {
   if (!nx) return false;
   if (!spend(nx.cost)) { toast('Not enough gold'); return false; }
   S.cafe.lvl++;
+  questAbs('expand', S.cafe.lvl);
   emit('cafe');
   return true;
 }
@@ -344,13 +403,52 @@ export function addPoints(npc, d, limited) {
   const r = rel(npc);
   if (d > 0 && limited) { d = Math.min(d, Math.max(0, 10 - r.today)); r.today += d; }
   if (!d) return;
-  const before = hearts(npc);
+  const before = hearts(npc), was = r.pts;
   r.pts = clamp(r.pts + d, 0, 100);
+  if (S.today) S.today.rel[npc] = (S.today.rel[npc] || 0) + r.pts - was;
   const after = hearts(npc);
   if (after !== before) emit('heart', after > before);
-  if (after !== before) toast(after > before ? `You and ${npc} are getting closer (${after}/10)` : `${npc} is a little hurt (${after}/10)`);
+  if (after !== before) toast(after > before ? `You and ${npc} are getting closer` : `${npc} is a little hurt`);
+  questAbs('friend', bestFriend());
 }
+export const bestFriend = () => Math.max(0, ...Object.keys(S.rel).map(hearts));
 export function startTalk(npc) { const r = rel(npc); if (!r.talked) { r.talked = true; addPoints(npc, 2, false); } }
+
+// Gifts: one a day per person. What they love counts most.
+export const giftable = () => Object.keys(S.inv).filter(id => ITEMS[id].kind !== 'product');
+export function gift(npc, id) {
+  const r = rel(npc), t = TOWNSFOLK[npc];
+  if (r.gifted || !take(id)) return null;
+  r.gifted = true;
+  const k = t.loves.includes(id) ? 0 : t.likes.includes(id) ? 1 : 2;
+  if (!k && !(r.loves ||= []).includes(id)) r.loves.push(id); // shown in the journal from now on
+  addPoints(npc, [8, 4, 2][k], false);
+  progress('gift');
+  return { line: t.gift[k], k };
+}
+
+// Requests: now and then someone asks for a few things and pays well for them.
+export function newRequest() {
+  const names = Object.keys(TOWNSFOLK).filter(n => S.rel[n]?.talks > 0);
+  if (!names.length) return;
+  const npc = names[Math.floor(Math.random() * names.length)], t = TOWNSFOLK[npc];
+  const pool = [...t.loves, ...t.likes, ...t.likes].filter(id => ITEMS[id]);
+  const id = pool[Math.floor(Math.random() * pool.length)], n = ITEMS[id].kind === 'dessert' ? 2 : irnd(3, 4);
+  S.request = { npc, id, n, gold: Math.round(ITEMS[id].base * n * 1.6 + 10), days: 2 };
+  toast(`${npc} could use ${n} ${ITEMS[id].name}. Bring them along when you talk.`);
+  emit('request');
+}
+export function fulfil() {
+  const q = S.request;
+  if (!q || !take(q.id, q.n)) return false;
+  S.request = null;
+  earn(q.gold);
+  addPoints(q.npc, 6, false);
+  toast(`+${q.gold} gold from ${q.npc}`);
+  progress('request');
+  emit('request');
+  return q;
+}
 
 const norm = s => s.trim().toLowerCase().replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c');
 const partOfDay = h => h >= 6 && h < 11 ? 'sabah' : h >= 11 && h < 17 ? 'ogle' : h >= 17 && h < 21 ? 'aksam' : 'gece';
@@ -364,6 +462,7 @@ export function condition(k, npc) {
   if (k.mevsim && norm(k.mevsim) !== ['ilkbahar', 'yaz', 'sonbahar', 'kis'][S.season]) return false;
   if (k.zaman && norm(k.zaman) !== partOfDay(S.hour)) return false;
   if (k.hava && norm(k.hava) !== (S.rain ? 'yagmur' : 'acik')) return false;
+  if (k.festival !== undefined && !!festival() !== k.festival) return false;
   return true;
 }
 export const node = (dlg, id) => dlg.dugumler.find(d => d.id === id);
@@ -385,9 +484,9 @@ export function pickEntry(dlg, npc) {
   if (g.gunlukTek) r.dflags.push(g.dugum);
   return node(dlg, g.dugum);
 }
-export function lineOf(n, npc, dlg, extra = {}) {
-  let t = n.metinler[Math.floor(Math.random() * n.metinler.length)];
-  const v = { ad: npc, mevsim: SEASONS[S.season].toLowerCase(), tarih: dateText(), favori: dlg.favoriIcecek || 'tea', ...extra };
+export const lineOf = (n, npc, dlg, extra) => fillText(n.metinler[Math.floor(Math.random() * n.metinler.length)], npc, dlg, extra);
+export function fillText(t, npc, dlg, extra = {}) {
+  const v = { ad: npc, mevsim: SEASONS[S.season].toLowerCase(), tarih: dateText(), favori: dlg.favoriIcecek || 'tea', kafe: S.cafeName, oyuncu: S.name, festival: festival()?.name || 'the festival', ...extra };
   return t.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
 }
 export function choose(opt, npc) {
@@ -400,8 +499,13 @@ export function choose(opt, npc) {
 
 // ---------- time ----------
 export function newDay() {
-  if (++S.day > DAYS_PER_SEASON) { S.day = 1; if (++S.season > 3) { S.season = 0; S.year++; } toast(`${SEASONS[S.season]} has arrived`); }
-  for (const r of Object.values(S.rel)) { r.today = 0; r.talked = false; r.dflags = []; }
+  const report = { ...S.today, date: dateText(), net: Math.round(S.gold - S.today.gold) };
+  if (++S.day > DAYS_PER_SEASON) { S.day = 1; if (++S.season > 3) { S.season = 0; S.year++; } toast(`${SEASONS[S.season]} has arrived. ${season().note}`); }
+  const fest = festival();
+  if (fest) toast(`Today is ${fest.name}! ${fest.desc}`);
+  for (const r of Object.values(S.rel)) { r.today = 0; r.talked = false; r.dflags = []; r.gifted = false; }
+  if (S.request && --S.request.days <= 0) { toast(`${S.request.npc} no longer needs the ${ITEMS[S.request.id].name}`); S.request = null; emit('request'); }
+  if (!S.request && S.quest.i >= 2 && Math.random() < 0.6) newRequest();
   const b = S.bank;
   if (b.sav > 0) {
     const i = Math.min(Math.round(b.sav * BANK.save * 10) / 10, BANK.cap);
@@ -411,7 +515,9 @@ export function newDay() {
     const i = Math.max(0.1, Math.round(b.debt * BANK.loan * 10) / 10);
     b.debt += i; log('Loan interest', -i); toast(`Bank: loan interest +${i} gold (owed ${b.debt.toFixed(1)})`);
   }
+  S.today = freshDay();
   emit('day');
+  emit('summary', report);
 }
 export function sleep() {
   const hours = S.hour < 7 ? 7 - S.hour : 31 - S.hour;
@@ -433,6 +539,7 @@ function advance(dt) {
       const r = RECIPES.find(x => x.id === m.q.shift());
       give(r.out, r.n);
       stat(r.out).m += r.n;
+      S.today.made++;
       toast(`Mill: ${r.n} ${ITEMS[r.out].name} ready!`);
       progress('mill');
       if (m.q.length) m.t += RECIPES.find(x => x.id === m.q[0]).time;
@@ -446,6 +553,7 @@ function advance(dt) {
         const id = it.q.shift();
         it.cups.push(id);
         stat(id).b++;
+        S.today.brewed++;
         progress('brew');
         if (it.q.length) it.t += ITEMS[it.q[0]].brew;
         emit('brew', true);
@@ -458,7 +566,7 @@ export function tick(dt) {
   S.hour += dt * 24 / DAY_SECONDS;
   if (S.hour >= 24) { S.hour -= 24; newDay(); }
   S.rainT -= dt;
-  if (S.rainT <= 0) { S.rain = !S.rain; S.rainT = S.rain ? rnd(60, 150) : rnd(120, 300); emit('weather'); }
+  if (S.rainT <= 0) { S.rain = !S.rain; S.rainT = S.rain ? rnd(60, 150) : rnd(120, 300) * (season().showers ? 0.5 : 1); emit('weather'); }
   S.marketT -= dt;
   if (S.marketT <= 0) { S.marketT = 20; tickMarket(); }
   advance(dt);

@@ -8,6 +8,11 @@
     { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
     { "dugum": "ogle", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "ogle", "minKalp": 3 } },
     { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "kalp6_tabela", "oncelik": 84, "tekSeferlik": true, "kosul": { "minKalp": 6 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
     { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
     { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
     { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
@@ -38,6 +43,7 @@
       "secenekler": [
         { "metin": "What are you making?", "hedef": "ne_yapiyor", "iliski": 3 },
         { "metin": "You look tired.", "hedef": "yorgun", "iliski": 2 },
+        { "metin": "Need anything from the market?", "hedef": "soguk_teklif", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -65,6 +71,8 @@
         { "metin": "What's your favorite wood?", "hedef": "agac", "iliski": 2 },
         { "metin": "Would you make shelves for the cafe?", "hedef": "raf", "iliski": 2 },
         { "metin": "The tables are rock solid, thanks.", "iliski": 2 },
+        { "metin": "What are you working on?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "Any news around town?", "hedef": "kasaba", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -84,7 +92,9 @@
       "secenekler": [
         { "metin": "You're very chatty today, Walter!", "hedef": "konuskan", "iliski": 2 },
         { "metin": "How are the shelves coming along?", "hedef": "raf_durum", "iliski": 2, "kosul": { "bayrakVar": "raf_soz" } },
-        { "metin": "It's nice sitting with you.", "iliski": 2 }
+        { "metin": "It's nice sitting with you.", "iliski": 2 },
+        { "metin": "What are you making today?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "How are the others doing?", "hedef": "kasaba", "iliski": 2 }
       ]
     },
     {
@@ -133,6 +143,99 @@
       "secenekler": [
         { "metin": "That's the nicest compliment I've ever received.", "iliski": 5 },
         { "metin": "You can learn too. It's never too late.", "iliski": 5 }
+      ]
+    },
+    {
+      "id": "soguk_teklif",
+      "metinler": ["Nails. No. I have nails. ...Thanks for asking."],
+      "secenekler": [{ "metin": "Anytime.", "iliski": 2 }]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": [
+        "A door for the bank. The hinges squeak. Fixing.",
+        "Nothing today. Sharpened my chisels. Satisfying."
+      ],
+      "secenekler": [
+        { "metin": "Can I watch you work sometime?", "hedef": "izle", "iliski": 2 },
+        { "metin": "Sounds good.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "izle",
+      "metinler": ["If you are quiet. And bring tea."],
+      "secenekler": [{ "metin": "Deal.", "iliski": 1 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": [
+        "Conrad's boat leaks. Told him. He said so does he.",
+        "Julian wants a frame. Round. Who makes round frames.",
+        "Amelia talks. I listen. Works."
+      ],
+      "secenekler": [
+        { "metin": "Ha! Sounds about right.", "iliski": 1 },
+        { "metin": "You care about everyone, don't you?", "hedef": "umursar", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "umursar",
+      "metinler": ["...Don't tell them."],
+      "secenekler": [{ "metin": "Your secret is safe.", "iliski": 2 }]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring. Wood is wet. Good for bending, bad for gluing."],
+      "secenekler": [
+        { "metin": "What are you bending?", "hedef": "bahar_bukme", "iliski": 2 },
+        { "metin": "Good luck.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "bahar_bukme",
+      "metinler": ["Chair backs. For your cafe, maybe. If you ask nicely."],
+      "secenekler": [{ "metin": "Please, Walter?", "iliski": 2 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Hot. Sawdust sticks to everything. Tea helps."],
+      "secenekler": [
+        { "metin": "Iced tea helps more.", "iliski": 2 },
+        { "metin": "Take a break in the shade.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn. Walnut season. Best wood. Best month."],
+      "secenekler": [
+        { "metin": "What will you make?", "hedef": "sonbahar_ceviz", "iliski": 2 },
+        { "metin": "Glad you are happy.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "sonbahar_ceviz",
+      "metinler": ["A counter. Long. Smooth. Someone needs one."],
+      "secenekler": [{ "metin": "Someone? ...Me?", "iliski": 2 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}. Built the stage. Stood on it. Did not fall. Good stage."],
+      "secenekler": [
+        { "metin": "Everyone's talking about it!", "iliski": 2 },
+        { "metin": "Will you dance on it?", "hedef": "fest_dans", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "fest_dans",
+      "metinler": ["...No. Maybe. If nobody is looking."],
+      "secenekler": [{ "metin": "I won't look.", "iliski": 2 }]
+    },
+    {
+      "id": "kalp6_tabela",
+      "metinler": ["Come outside. Look up. I fixed your sign. The bolts were rusty. Sanded it too. '{kafe}'. Good name. Strong letters."],
+      "secenekler": [
+        { "metin": "Walter, you didn't have to!", "iliski": 4 },
+        { "metin": "The sign looks brand new. Thank you.", "iliski": 4 }
       ]
     },
     {

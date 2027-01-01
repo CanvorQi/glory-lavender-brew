@@ -65,12 +65,12 @@ function dataTexture(data, size, wrap) {
 }
 
 // ---------- materials ----------
-const MASK = 100; // metres covered by the ground mask. r: trodden path, g: no grass, b: sand
+const MASK = 150, MASK_PX = 1536; // metres covered by the ground mask. r: trodden path, g: no grass, b: sand
 const maskCanvas = document.createElement('canvas');
-maskCanvas.width = maskCanvas.height = 1024;
+maskCanvas.width = maskCanvas.height = MASK_PX;
 const mc = maskCanvas.getContext('2d');
-mc.fillStyle = '#000'; mc.fillRect(0, 0, 1024, 1024);
-mc.setTransform(1024 / MASK, 0, 0, 1024 / MASK, 512, 512);
+mc.fillStyle = '#000'; mc.fillRect(0, 0, MASK_PX, MASK_PX);
+mc.setTransform(MASK_PX / MASK, 0, 0, MASK_PX / MASK, MASK_PX / 2, MASK_PX / 2);
 mc.globalCompositeOperation = 'lighter'; mc.lineCap = mc.lineJoin = 'round';
 const maskTex = new T.CanvasTexture(maskCanvas);
 maskTex.flipY = false;

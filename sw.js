@@ -3,8 +3,8 @@
 const ASSETS_VERSION = 'v2';
 const CODE = 'glb-code', ASSETS = `glb-assets-${ASSETS_VERSION}`;
 const code = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css',
-  ...['main', 'data', 'state', 'nav', 'world', 'flora', 'cafe', 'actors', 'ui', 'audio'].map(f => `js/${f}.js`),
-  ...['Amelia', 'Conrad', 'Gracie', 'Julian', 'Melina', 'Sophie', 'Stefan', 'Walter'].map(f => `data/${f}.json`)];
+  ...['main', 'data', 'state', 'nav', 'world', 'flora', 'cafe', 'actors', 'ui', 'audio', 'interiors'].map(f => `js/${f}.js`),
+  ...['Amelia', 'Conrad', 'Gracie', 'Julian', 'Melina', 'Sophie', 'Stefan', 'Walter', 'Rosa', 'Bruno', 'Henry', 'Hana', 'Theo'].map(f => `data/${f}.json`)];
 const assets = ['vendor/three.min.js', 'fonts/Sora-Light.ttf', 'fonts/Sora-Medium.ttf', 'icons/logo.png', 'icons/icon-192.png', 'icons/icon-512.png',
   // Music is not listed: it is stored the first time it plays
   ...['steps', 'talk-woman', 'talk-man', 'build', 'click', 'door', 'cash', 'coins', 'rain', 'wind'].map(f => `audio/${f}.mp3`),

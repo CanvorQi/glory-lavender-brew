@@ -1,8 +1,8 @@
 // HUD, panels and floating labels (plain DOM).
 import * as G from './state.js';
-import { ITEMS, KIND_NAME, RECIPES, QUESTS, TOWNSFOLK, FURNITURE, ROOMS, FLOORS, WALLS, SEASONS, display } from './data.js';
+import { ITEMS, KIND_NAME, RECIPES, QUESTS, TOWNSFOLK, FURNITURE, ROOMS, FLOORS, WALLS, SEASONS, DAYS_PER_SEASON, display } from './data.js';
 import * as C from './cafe.js';
-import { T, camera } from './world.js';
+import { T, camera, PATHS, DOORS, SQUARE2 } from './world.js';
 
 const $ = s => document.querySelector(s);
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -40,13 +40,16 @@ G.on('toast', toast);
 export function hud() {
   const s = S(), hh = Math.floor(s.hour), mm = Math.floor((s.hour % 1) * 6) * 10;
   $('#clock').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
-  $('#date').textContent = `${SEASONS[s.season]} ${s.day}, ${s.rain ? 'rain' : hh >= 6 && hh < 20 ? 'clear' : 'clear night'}`;
+  const fest = G.festival();
+  $('#date').textContent = `${fest ? fest.name : `${SEASONS[s.season]} ${s.day}`}, ${s.rain ? (G.snowing() ? 'snow' : 'rain') : hh >= 6 && hh < 20 ? 'clear' : 'clear night'}`;
   $('#gold').textContent = Math.floor(s.gold);
 }
 export function questHud() {
-  const q = G.quest();
-  $('#quest').innerHTML = q ? `<b>${q.title}</b>${q.n > 1 ? ` <em>${Math.min(S().quest.n, q.n)}/${q.n}</em>` : ''}<p>${q.desc}</p>` : '<b>All quests complete</b><p>The town is yours to enjoy.</p>';
+  const q = G.quest(), r = S().request;
+  $('#quest').innerHTML = (q ? `<b>${q.title}</b>${q.n > 1 ? ` <em>${Math.min(S().quest.n, q.n)}/${q.n}</em>` : ''}<p>${q.desc}</p>` : '<b>All quests complete</b><p>The town is yours to enjoy.</p>')
+    + (r ? `<p class="req">${icon(r.id)}<span><b>${r.npc}</b> wants ${r.n} ${ITEMS[r.id].name} <span class="${G.qty(r.id) >= r.n ? 'ok' : ''}">(${Math.min(G.qty(r.id), r.n)}/${r.n})</span>, ${gold(r.gold)}</span></p>` : '');
 }
+G.on('request', questHud); G.on('inv', () => { if (S().request) questHud(); });
 export function trayHud() {
   $('#tray').innerHTML = S().tray.map((c, i) => `<button data-i="${i}" title="Pour out ${G.cupName(c)}">${cupIcon(c.id, c.iced)}<span>${G.cupName(c)}</span></button>`).join('');
 }
@@ -149,7 +152,7 @@ export function brewPanel(it) {
   open('Brew tea', b => {
     const own = Object.keys(S().inv).filter(k => ITEMS[k].kind === 'herb'), full = (it.q?.length || 0) + (it.cups?.length || 0) >= G.BREW_QUEUE;
     b.innerHTML = `<p class="status" data-live></p><div class="bar"><i></i></div><div class="list">${own.map(id =>
-      row(id, `${display(id)} <em>x${G.qty(id)}</em>`, `${ITEMS[id].brew} s to brew, sells for ${ITEMS[id].price} gold`, btn('brew', id, 'Brew', full, 'main'))).join('')
+      row(id, `${display(id)} <em>x${G.qty(id)}</em>${G.isSpecial(id) ? ' <span class="tag">Seasonal special</span>' : ''}`, `${ITEMS[id].brew} s to brew, sells for ${Math.round(G.drinkPrice(id))} gold`, btn('brew', id, 'Brew', full, 'main'))).join('')
       || '<p class="empty">You have no herbs to brew. Buy some at the market or harvest your field.</p>'}</div>`;
     this_live();
   }, { refresh: ['inv', 'brew'], live: this_live, on(d, id) { G.brew(it, id); } });
@@ -224,9 +227,12 @@ export function journal(tab = 'Inventory', hooks = journal.hooks) {
         <article>${known ? `<h3>${icon(sel)}${it.name}</h3><dl>${line('Drink', it.drink)}${line('Taste', it.taste)}${line('Benefits', it.benefits)}${line("Who it's for", it.who)}${line('Growing', it.grow && `${it.season}, ${it.grow} s on the farm`)}${line('Brewing', it.brew && `${it.brew} s, ${it.price} gold in the shop`)}${line('Shop price', it.kind === 'dessert' && `${it.price} gold, served with a drink`)}${line('Market', `${G.price(sel).toFixed(1)} gold`)}${line('Recipe', recipe)}${line('Used in', used.map(u => ITEMS[u.out].name).join(', '))}</dl><p class="muted">In bag ${G.qty(sel)}${it.grow ? `, harvested ${st.h}` : ''}${it.brew ? `, brewed ${st.b}` : ''}${r ? `, produced ${st.m}` : ''}</p>`
       : `<h3>Undiscovered</h3><p>${KIND_NAME[it.kind]}. ${r ? `Made at the mill from ${recipe}.` : 'Buy it on the market or grow it on the farm.'}</p>`}</article></div>`;
     },
-    Quests: () => `<div class="list">${QUESTS.map((q, i) => { const c = S().quest.i; return `<div class="q ${i < c ? 'done' : i === c ? 'now' : ''}"><b>${q.title}</b>${i === c ? `<em>${Math.min(S().quest.n, q.n)}/${q.n}</em><p>${q.desc}</p>` : i < c ? '<em>Done</em>' : '<em>Later</em>'}</div>`; }).join('')}</div>`,
-    Townsfolk: () => `<div class="list">${Object.entries(TOWNSFOLK).map(([n, t]) => `<div class="row"><div class="grow"><b>${n}</b> <em>${t.job}</em><small>${t.about}</small></div>${hearts(G.hearts(n))}</div>`).join('')}</div>`,
-    Settings: () => `<div class="settings"><label class="switch"><input type="checkbox" id="set-q" ${settings.high ? 'checked' : ''}> High quality (shadows, sharp rendering)</label>
+    Quests: () => `<div class="season"><b>${SEASONS[S().season]}, day ${S().day} of ${DAYS_PER_SEASON}</b><p>${G.season().note}</p><p>Seasonal specials (+20%): ${G.season().special.map(display).join(', ')}.</p><p>${G.festival() ? `Today is <b>${G.festival().name}</b>. ${G.festival().desc}` : `Festival on day ${DAYS_PER_SEASON}: <b>${G.season().festival.name}</b>.`}</p></div><div class="list">${QUESTS.map((q, i) => { const c = S().quest.i; return `<div class="q ${i < c ? 'done' : i === c ? 'now' : ''}"><b>${q.title}</b>${i === c ? `<em>${Math.min(S().quest.n, q.n)}/${q.n}</em><p>${q.desc}</p>` : i < c ? '<em>Done</em>' : '<em>Later</em>'}</div>`; }).join('')}</div>`,
+    Townsfolk: () => `<div class="list">${Object.entries(TOWNSFOLK).map(([n, t]) => {
+      const r = S().rel[n], loves = r?.loves || [], q = S().request?.npc === n ? S().request : null;
+      return `<div class="row"><div class="grow"><b>${n}</b> <em>${t.job}</em><small>${t.about}</small>${loves.length ? `<small>Loves: ${loves.map(id => ITEMS[id].name).join(', ')}</small>` : ''}${q ? `<small class="ok">Wants ${q.n} ${ITEMS[q.id].name}</small>` : ''}${r?.gifted ? '<small>Got a gift from you today</small>' : ''}</div>${hearts(G.hearts(n))}</div>`;
+    }).join('')}</div>`,
+    Settings: () => `<div class="settings"><label class="amount">Cafe name <input id="set-name" maxlength="24" autocomplete="off" value="${esc(S().cafeName)}"> ${btn('rename', '', 'Rename')}</label><label class="switch"><input type="checkbox" id="set-q" ${settings.high ? 'checked' : ''}> High quality (shadows, sharp rendering)</label>
         <label class="slider">Music <input type="range" min="0" max="1" step="0.05" data-vol="music" value="${settings.music}"></label>
         <label class="slider">Sounds <input type="range" min="0" max="1" step="0.05" data-vol="sfx" value="${settings.sfx}"></label>
         <label class="switch"><input type="checkbox" id="set-m" ${settings.mute ? 'checked' : ''}> Mute everything (M)</label>
@@ -246,9 +252,46 @@ export function journal(tab = 'Inventory', hooks = journal.hooks) {
   }, { cls: 'wide', pause: true, refresh: ['inv', 'quest'], on(d, x) {
     if (d === 'tab') tab = x; else if (d === 'filter') filter = x; else if (d === 'sel') sel = x;
     else if (d === 'save') toast(G.save() ? 'Game saved' : 'Saving is blocked in this browser');
+    else if (d === 'rename') { const v = $('#set-name').value.trim(); if (v && v !== S().cafeName) { S().cafeName = v; hooks.rename(); toast(`The sign now reads ${v}`); } }
     else if (d === 'title') { G.save(); location.reload(); return; }
     refresh();
   } });
+}
+
+// ---------- end of day ----------
+export function summaryPanel(r) {
+  const friends = Object.entries(r.rel).filter(([, d]) => d);
+  const line = (label, v) => `<div class="log"><span class="grow">${label}</span><b>${v}</b></div>`;
+  const fest = G.festival(), q = S().request, nextFest = S().day === DAYS_PER_SEASON - 1 && G.season().festival;
+  const ahead = [
+    fest && `Today is <b>${fest.name}</b>. ${fest.desc}`,
+    nextFest && `Tomorrow is <b>${nextFest.name}</b>. Stock up on ${display(nextFest.drink)} and desserts.`,
+    S().day === 1 && `${SEASONS[S().season]} has begun. ${G.season().note}`,
+    q && `<b>${q.npc}</b> would like ${q.n} ${ITEMS[q.id].name}.`,
+  ].filter(Boolean);
+  open(`${r.date} is over`, b => {
+    b.innerHTML = `<div class="cards"><div><small>Earned today</small><b>${r.net >= 0 ? '+' : ''}${gold(r.net)}</b></div><div><small>Guests served</small><b>${r.served}</b></div><div><small>Tips</small><b>${gold(r.tips)}</b></div></div>
+      <div class="list small">${line('Cafe sales with tips', gold(r.sales))}${line('Guests who gave up waiting', r.left)}${line('Teas brewed', r.brewed)}${line('Harvests', r.harvested)}${line('Mill batches', r.made)}
+      ${r.quests.map(t => line(`Quest complete: ${esc(t)}`, '✓')).join('')}
+      ${friends.map(([n, d]) => line(d > 0 ? `You and ${n} grew closer` : `${n} felt let down`, d > 0 ? '▲' : '▼')).join('')}</div>
+      ${ahead.length ? `<div class="season">${ahead.map(t => `<p>${t}</p>`).join('')}</div>` : ''}
+      <div class="btns">${btn('go', '', 'Continue', false, 'main')}</div>`;
+    b.querySelector('.main').focus({ preventScroll: true });
+  }, { pause: true, on: close });
+}
+
+/** The Town Hall board: what is going on in town. */
+export function noticeBoard() {
+  const s = S(), q = G.quest(), r = s.request, fest = G.season().festival, left = DAYS_PER_SEASON - s.day;
+  const notes = [
+    `<b>${SEASONS[s.season]}, day ${s.day}.</b> ${G.season().note}`,
+    G.festival() ? `<b>Today: ${fest.name}!</b> ${fest.desc}` : `<b>${fest.name}</b> in ${left} day${left > 1 ? 's' : ''}. ${fest.desc}`,
+    `<b>This season's specials:</b> ${G.season().special.map(display).join(', ')}.`,
+    r ? `<b>Wanted:</b> ${r.npc} is looking for ${r.n} ${ITEMS[r.id].name}. Reward ${r.gold} gold.` : '<b>Wanted:</b> nobody needs anything today. Check again tomorrow.',
+    q ? `<b>Town task:</b> ${q.title}. ${q.desc}` : '<b>Town task:</b> the council has nothing left to ask of you. Thank you!',
+    `<b>Cafe of the valley:</b> ${esc(s.cafeName)}, with ${s.served} guests served so far.`,
+  ];
+  open('Notice board', b => { b.innerHTML = `<div class="list">${notes.map(n => `<p class="note">${n}</p>`).join('')}</div>`; }, { pause: true });
 }
 
 // ---------- dialogue ----------
@@ -258,28 +301,53 @@ export function talk(npc, data, onClose) {
   const finish = () => { clearInterval(timer); timer = null; text.textContent = full; const f = after; after = null; f?.(); };
   const say = (line, then) => {
     opts.innerHTML = ''; full = line; n = 0; after = then;
-    box.querySelector('.who').innerHTML = `<b>${npc}</b><span>${TOWNSFOLK[npc].job}</span>${hearts(G.hearts(npc))}`;
+    box.querySelector('.who').innerHTML = `<b>${npc}</b><span>${TOWNSFOLK[npc].job}</span>`;
     clearInterval(timer);
     timer = setInterval(() => { n += 2; text.textContent = full.slice(0, n); if (n >= full.length) finish(); }, 28);
   };
   const end = () => { clearInterval(timer); box.hidden = true; box.onclick = null; talk.end = talk.skip = null; G.rel(npc).talks++; onClose(); };
-  const show = nd => { G.emit('line', npc); return say(G.lineOf(nd, npc, data), () => {
-    const list = (nd.secenekler || []).filter(o => o.metin && G.condition(o.kosul, npc));
-    if (!list.length) list.push({ metin: 'Goodbye.' });
-    for (const o of list) {
+  const choices = list => {
+    for (const [label, fn] of list) {
       const b = document.createElement('button');
-      b.textContent = o.metin.replace('{favori}', data.favoriIcecek || 'tea');
-      b.onclick = e => { e.stopPropagation(); G.choose(o, npc); const next = o.hedef && G.node(data, o.hedef); if (next) show(next); else end(); };
+      b.textContent = label;
+      b.onclick = e => { e.stopPropagation(); fn(); };
       opts.append(b);
     }
     opts.firstChild.focus({ preventScroll: true });
+  };
+  // The greeting for the current mood: requests and gifts are offered there, and "back" returns there
+  const hubEntry = data.girisler.find(g => g.dugum.startsWith('selam_') && G.condition(g.kosul, npc));
+  const hub = hubEntry && G.node(data, hubEntry.dugum);
+  const back = () => hub ? [['Let\'s talk about something else.', () => show(hub)], ['Goodbye.', end]] : [['Goodbye.', end]];
+  // Things the player can always bring up first: a request they can fill, and a gift once a day
+  const extras = () => {
+    const out = [], q = S().request;
+    if (q?.npc === npc && G.qty(q.id) >= q.n) out.push([`Here are the ${q.n} ${ITEMS[q.id].name} you asked for.`, () => {
+      G.fulfil(); G.emit('line', npc);
+      say(`${q.n} ${ITEMS[q.id].name}! You really came through. Here, ${q.gold} gold, as promised. Thank you!`, () => choices(back()));
+    }]);
+    if (!G.rel(npc).gifted && G.giftable().length) out.push(['I brought you something.', () => {
+      say('Oh? What is it?', () => choices([...G.giftable().slice(0, 8).map(id => [`${ITEMS[id].name} (x${G.qty(id)})`, () => {
+        const r = G.gift(npc, id);
+        G.emit('line', npc);
+        say(r ? r.line : 'Maybe another time.', () => choices(back()));
+      }]), ['Never mind.', () => hub ? show(hub) : end()]]));
+    }]);
+    return out;
+  };
+  const show = nd => { G.emit('line', npc); return say(G.lineOf(nd, npc, data), () => {
+    const list = (nd.secenekler || []).filter(o => o.metin && G.condition(o.kosul, npc))
+      .map(o => [G.fillText(o.metin, npc, data), () => { G.choose(o, npc); const next = o.hedef && G.node(data, o.hedef); if (next) show(next); else end(); }]);
+    if (nd === hub) list.unshift(...extras());
+    if (!list.length) list.push(['Goodbye.', end]);
+    choices(list);
   }); };
   box.hidden = false;
   box.onclick = () => { if (timer) finish(); };
   talk.end = end; talk.skip = () => { if (timer) { finish(); return true; } return false; };
   G.startTalk(npc);
-  const first = G.pickEntry(data, npc);
-  if (first) show(first); else say('Good to see you.', () => { const b = document.createElement('button'); b.textContent = 'Goodbye.'; b.onclick = e => { e.stopPropagation(); end(); }; opts.append(b); b.focus(); });
+  const root = G.pickEntry(data, npc);
+  if (root) show(root); else say('Good to see you.', () => choices([...extras(), ['Goodbye.', end]]));
 }
 export const talking = () => !$('#dialogue').hidden;
 
@@ -323,19 +391,27 @@ G.on('gold', () => { if (C.build.active) buildBar(); });
 
 // ---------- minimap ----------
 const map = $('#map');
-export function drawMap(player, yaw, folk, places) {
+export function drawMap(player, yaw, folk, places, room) {
   const c = map.getContext('2d'), W = map.width, k = W / 60;
   c.setTransform(1, 0, 0, 1, 0, 0);
+  if (room) { // indoors there is no map, only where you are
+    c.fillStyle = '#5a4336'; c.fillRect(0, 0, W, W);
+    c.fillStyle = '#fff6ea'; c.font = '600 22px Sora, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const words = room.split(' '), lines = words.length > 2 ? [words.slice(0, -1).join(' '), words.at(-1)] : words.length === 2 ? words : [room];
+    lines.forEach((l, i) => c.fillText(l, W / 2, W / 2 + (i - (lines.length - 1) / 2) * 28, W - 30));
+    return;
+  }
   c.fillStyle = '#a9bf80'; c.fillRect(0, 0, W, W);
   c.translate(W / 2, W / 2); c.rotate(yaw); c.scale(k, k); c.translate(-player.x, -player.z);
   c.strokeStyle = '#e3d2b0'; c.lineWidth = 2.6; c.lineCap = c.lineJoin = 'round';
-  for (const p of [[[0, 0], [0, -12]], [[0, 0], [-10, -2]], [[0, 0], [12, -5.5]], [[0, 0], [3, 14], [2, 41]], [[0, 0], [16, 5], [38, 2]], [[0, 0], [-12, 7], [-24, 8.5], [-40, 1]], [[-24, 8.5], [-28, 19.5]]]) { c.beginPath(); p.forEach(q => c.lineTo(...q)); c.stroke(); }
-  c.fillStyle = '#e3d2b0'; c.beginPath(); c.arc(0, 0, 8.5, 0, 7); c.fill();
+  for (const p of PATHS) { c.beginPath(); p.forEach(q => c.lineTo(...q)); c.stroke(); }
+  c.fillStyle = '#e3d2b0'; c.beginPath(); c.arc(0, 0, 8.5, 0, 7); c.arc(...SQUARE2, 6.5, 0, 7); c.fill();
+  c.fillStyle = '#b89a78'; for (const d of DOORS) c.fillRect(d.x0, d.z0, d.x1 - d.x0, d.z1 - d.z0);
   c.fillStyle = '#8a5f3f'; c.fillRect(-23, 11.5, 10, 7);
   c.fillStyle = '#7fb9d6'; c.beginPath(); c.arc(10.6, 22.6, 4, 0, 7); c.fill();
   const R = ROOMS[S().cafe.lvl];
   c.fillStyle = '#6b4c93'; c.fillRect(-R.w / 2, C.FRONT - R.d, R.w, R.d);
-  c.fillStyle = '#fff'; for (const f of Object.values(folk)) { c.beginPath(); c.arc(f.a.pos.x, f.a.pos.z, 0.9, 0, 7); c.fill(); }
+  c.fillStyle = '#fff'; for (const f of Object.values(folk)) { if (f.indoor) continue; c.beginPath(); c.arc(f.a.pos.x, f.a.pos.z, 0.9, 0, 7); c.fill(); }
   c.font = '600 5px Sora, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
   for (const [t, x, z] of [...Object.values(places).filter(p => p.name).map(p => [p.name[0], p.x, p.z]), ['F', -18, 15]]) {
     c.save(); c.translate(x, z); c.rotate(-yaw); c.fillStyle = '#fff6ea'; c.beginPath(); c.arc(0, 0, 3.2, 0, 7); c.fill(); c.fillStyle = '#4a3466'; c.fillText(t, 0, 0.4); c.restore();

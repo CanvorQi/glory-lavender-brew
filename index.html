@@ -21,7 +21,7 @@
   <div id="load"><p>Setting the tables</p><div class="bar"><i></i></div></div>
   <div id="menu" hidden>
     <button id="btn-continue" class="main big" hidden>Continue</button>
-    <button id="btn-new" class="big">New game</button>
+    <div id="slots"></div>
   </div>
   <form id="create" hidden>
     <div class="who">
@@ -30,7 +30,7 @@
       <button type="button" id="next" aria-label="Next character">&rsaquo;</button>
     </div>
     <label>Your name <input id="pname" maxlength="16" autocomplete="off" placeholder="Barista"></label>
-    <p id="overwrite" class="muted" hidden>Starting a new game replaces your saved one.</p>
+    <label>Cafe name <input id="cname" maxlength="24" autocomplete="off" placeholder="Glory Lavender Brew"></label>
     <button class="main big">Open the cafe</button>
     <button type="button" id="btn-back" class="plain">Back</button>
   </form>
@@ -46,6 +46,7 @@
   <div id="tray"></div>
   <button id="prompt" hidden></button>
   <div id="stick"><i></i></div>
+  <button id="btn-jump" aria-label="Jump">Jump</button>
 </div>
 
 <div id="build" hidden></div>

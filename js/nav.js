@@ -1,12 +1,17 @@
 // Collision and path finding on a 1 m grid.
-export const HALF = 46;            // world spans -HALF..HALF
+export const HALF = 66;            // world spans -HALF..HALF
+export const REACH = HALF - 4;     // how far from the square anyone can walk
 const N = HALF * 2;
 const blocked = new Uint8Array(N * N);   // static scenery
 const cafeBlocked = new Uint8Array(N * N); // furniture
 const road = new Uint8Array(N * N);      // cheaper to walk on
 export const boxes = [];                 // {x0,x1,z0,z1,h} static colliders
 export let cafeBoxes = [];
+let walls = [];                          // cafe walls, for the camera
 export let room = null;                  // {x0,x1,z0,z1} cafe interior; the door is |x| < 1 on the z1 side
+// The building interior the player is in: {x0,x1,z0,z1, boxes}. Interiors lie outside the grid.
+export let indoor = null;
+export const setIndoor = r => { indoor = r; };
 
 const idx = (cx, cz) => cz * N + cx;
 const cell = v => Math.floor(v + HALF);
@@ -45,8 +50,10 @@ export function setCafe(r, furniture) {
     { x0: r.x1 - t, x1: r.x1 + t, z0: r.z0, z1: r.z1 },
     { x0: r.x0 - t, x1: -0.95, z0: r.z1 - t, z1: r.z1 + t },
     { x0: 0.95, x1: r.x1 + t, z0: r.z1 - t, z1: r.z1 + t });
+  walls = cafeBoxes.slice(-5).map(b => ({ ...b, h: 3.3 }));
 }
-export const inRoom = (x, z) => !!room && x > room.x0 && x < room.x1 && z > room.z0 && z < room.z1;
+const within = (r, x, z) => !!r && x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1;
+export const inRoom = (x, z) => within(room, x, z) || within(indoor, x, z);
 
 // Can someone step from one cell to a neighbour? Room walls lie between cells.
 function step(ax, az, bx, bz, goal) {
@@ -131,8 +138,9 @@ export function findPath(x0, z0, x1, z1) {
 
 /** Pushes a circle out of every box; mutates and returns p = {x, z}. */
 export function resolve(p, r = 0.32) {
+  const lists = indoor ? [indoor.boxes] : [boxes, cafeBoxes];
   for (let pass = 0; pass < 2; pass++)
-    for (const list of [boxes, cafeBoxes])
+    for (const list of lists)
       for (const b of list) {
         const nx = Math.max(b.x0, Math.min(p.x, b.x1)), nz = Math.max(b.z0, Math.min(p.z, b.z1));
         const dx = p.x - nx, dz = p.z - nz, d2 = dx * dx + dz * dz;
@@ -143,16 +151,16 @@ export function resolve(p, r = 0.32) {
           if (i === 0) p.x = b.x0 - r; else if (i === 1) p.x = b.x1 + r; else if (i === 2) p.z = b.z0 - r; else p.z = b.z1 + r;
         }
       }
-  const L = HALF - 4, d = Math.hypot(p.x, p.z);
-  if (d > L) { p.x *= L / d; p.z *= L / d; }
+  const d = Math.hypot(p.x, p.z);
+  if (!indoor && d > REACH) { p.x *= REACH / d; p.z *= REACH / d; }
   return p;
 }
 
-/** Distance along a ray (origin o, unit dir d) to the first building, up to max. */
+/** Distance along a ray (origin o, unit dir d) to the first building or wall, up to max. */
 export function rayBoxes(o, d, max) {
   let best = max;
-  for (const b of boxes) {
-    if (b.h < 3) continue;
+  for (const b of indoor ? indoor.boxes : [...boxes, ...walls]) {
+    if (!(b.h >= 3)) continue;
     let t0 = 0, t1 = best;
     for (const [p, v, lo, hi] of [[o.x, d.x, b.x0, b.x1], [o.y, d.y, 0, b.h], [o.z, d.z, b.z0, b.z1]]) {
       if (Math.abs(v) < 1e-6) { if (p < lo || p > hi) { t0 = 1; t1 = 0; break; } continue; }

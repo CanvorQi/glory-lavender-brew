@@ -9,6 +9,11 @@
     { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
     { "dugum": "sabah", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "sabah", "minKalp": 2 } },
     { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "kalp7_kis", "oncelik": 86, "tekSeferlik": true, "kosul": { "minKalp": 7 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
     { "dugum": "selam_soguk", "kosul": { "maxKalp": 2 } },
     { "dugum": "selam_orta", "kosul": { "minKalp": 3, "maxKalp": 6 } },
     { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
@@ -51,6 +56,7 @@
       "secenekler": [
         { "metin": "How's the field doing?", "hedef": "tarla_soru", "iliski": 2 },
         { "metin": "I just wanted to say hello.", "iliski": 1 },
+        { "metin": "Busy day on the farm?", "hedef": "is_gunu", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -80,6 +86,8 @@
         { "metin": "Whose mill is that?", "hedef": "degirmen", "iliski": 2, "kosul": { "bayrakYok": "degirmen_anlatildi" } },
         { "metin": "Is wheat worth planting?", "hedef": "bugday_ipucu", "iliski": 2 },
         { "metin": "I'll treat you to a {favori} one day.", "iliski": 3 },
+        { "metin": "What are you up to today?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "What do you think of the townsfolk?", "hedef": "kasaba", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -110,7 +118,9 @@
       "secenekler": [
         { "metin": "Tell me a little about your father.", "hedef": "baba_sohbet", "iliski": 2, "kosul": { "bayrakVar": "baba_anlatti" } },
         { "metin": "How will the harvest be this year?", "hedef": "hasat_tahmin", "iliski": 2 },
-        { "metin": "It's good to see you.", "iliski": 2 }
+        { "metin": "It's good to see you.", "iliski": 2 },
+        { "metin": "How is the farm?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "Tell me about the others in town.", "hedef": "kasaba", "iliski": 2 }
       ]
     },
     {
@@ -180,6 +190,89 @@
       "metinler": ["When my father died, I didn't talk to anyone in this town. For years. Then you came along, the same cafe every day, the same tea. You get used to it. Thank you, my friend."],
       "secenekler": [
         { "metin": "I've gotten used to you too, Stefan. My door is always open.", "iliski": 5, "bayrak": "baba_anlatti" }
+      ]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": [
+        "Fixed the fence. The cow got out anyway.",
+        "Rain tomorrow, I think. My knees never lie."
+      ],
+      "secenekler": [
+        { "metin": "You have a cow?", "hedef": "inek", "iliski": 2 },
+        { "metin": "Good luck.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "inek",
+      "metinler": ["Her name is Dolly. She's smarter than most people. Don't tell her I said that."],
+      "secenekler": [{ "metin": "I'd like to meet Dolly.", "iliski": 2 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": [
+        "Melina overcharges for turnips. I buy them anyway.",
+        "The painter drew my hands. Never thought my hands were worth drawing.",
+        "The fisherman nods. I nod. We understand each other."
+      ],
+      "secenekler": [
+        { "metin": "You like this town more than you let on.", "iliski": 2 },
+        { "metin": "Hm.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring. Sowing time. The soil is warm enough when you can sit on it bare-handed."],
+      "secenekler": [
+        { "metin": "What should I plant first?", "hedef": "bahar_ek", "iliski": 2 },
+        { "metin": "I'll try that on my field.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "bahar_ek",
+      "metinler": ["Mint. Grows fast, forgives mistakes. Like a good neighbor."],
+      "secenekler": [{ "metin": "Thanks, Stefan.", "iliski": 1 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Long days. Good for wheat. Bad for old backs."],
+      "secenekler": [
+        { "metin": "Come rest at the cafe.", "iliski": 2 },
+        { "metin": "Can I help with your harvest?", "hedef": "yaz_yardim", "iliski": 3 }
+      ]
+    },
+    {
+      "id": "yaz_yardim",
+      "metinler": ["...You have your own field. But. Thank you for asking."],
+      "secenekler": [{ "metin": "The offer stands.", "iliski": 1 }]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn. The field gives back what you gave it. Every harvest is bigger now."],
+      "secenekler": [
+        { "metin": "I noticed that!", "iliski": 2 },
+        { "metin": "What do you do after the harvest?", "hedef": "sonbahar_sonra", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "sonbahar_sonra",
+      "metinler": ["Rest. Then worry about winter. Then rest again."],
+      "secenekler": [{ "metin": "Sounds like a plan.", "iliski": 1 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}. My father never missed one. So I don't either. I stand at the back. It's enough."],
+      "secenekler": [
+        { "metin": "Stand with me at the cafe this time.", "iliski": 3 },
+        { "metin": "He'd be glad you came.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "kalp7_kis",
+      "metinler": ["Winter is coming. I have too many seeds. Take these. Rosehip. My father planted it for the cold months. The town needs it, and you'll grow it right."],
+      "secenekler": [
+        { "metin": "I'll take good care of them.", "iliski": 4, "esya": "Rosehip", "esyaAdet": 3 },
+        { "metin": "Only if you come and drink the first cup.", "iliski": 4, "esya": "Rosehip", "esyaAdet": 3 }
       ]
     },
     {

@@ -130,6 +130,8 @@ function chirp(f0, f1, len, vol, delay = 0) {
 
 export const click = () => play('click', { vol: 0.5 });
 export const door = () => play('door', { vol: 0.5, gap: 0.8 });
+export const land = () => step(0.5, true);
+export const bell = () => { if (ctx) ring([[196], [392, 0.01], [588, 0.02], [196, 1.3], [392, 1.31], [588, 1.32]], 0.16, 2.4, { type: 'triangle' }); };
 const woman = model => /Female|Witch/.test(model);
 /** Mumbled speech; everyone has a pitch of their own. */
 export function speak(name, model = TOWNSFOLK[name].model, at) {
@@ -179,7 +181,7 @@ export function updateAudio(dt, { playing, x = 0, z = 0, yaw, speed = 0, walkers
   Object.assign(ear, { x, z, yaw });
   const inside = playing && inRoom(x, z), t = ctx.currentTime, h = S.hour, night = h < 5.5 || h > 20.5;
   updateMusic(dt, playing, inside);
-  rain?.g.setTargetAtTime(S.rain && playing ? (inside ? 0.35 : 0.8) : 0, t, 0.8); rain?.f.setTargetAtTime(inside ? 900 : 9000, t, 0.3);
+  rain?.g.setTargetAtTime(S.rain && S.season !== 3 && playing ? (inside ? 0.35 : 0.8) : 0, t, 0.8); rain?.f.setTargetAtTime(inside ? 900 : 9000, t, 0.3);
   wind?.g.setTargetAtTime(playing ? (inside ? 0.04 : night ? 0.12 : 0.2) : 0.08, t, 0.8); wind?.f.setTargetAtTime(inside ? 500 : 5000, t, 0.3);
 
   if (speed > 0.5) { const run = speed > 5; if ((walked += speed * dt) > (run ? 1.25 : 0.95)) { walked = 0; step(run ? 0.5 : 0.36, run); } } else walked = 0.6;

@@ -4,7 +4,8 @@ import * as C from './cafe.js';
 import * as A from './actors.js';
 import * as U from './ui.js';
 import * as Snd from './audio.js';
-import { resolve, rayBoxes, inRoom } from './nav.js';
+import { resolve, rayBoxes, inRoom, setIndoor } from './nav.js';
+import * as I from './interiors.js';
 import { ITEMS, AVATARS, TOWNSFOLK, ROOMS, display } from './data.js';
 
 const { T, camera, scene } = W;
@@ -32,6 +33,7 @@ addEventListener('keydown', e => {
   if (C.build.active) { if (e.code === 'KeyR') C.rotateGhost(); if (e.code === 'KeyB') endBuild(); return; }
   if (U.panelOpen()) { if (e.code === 'KeyE' || e.code === 'KeyJ') U.close(); return; }
   if (e.code === 'KeyE' || e.code === 'Enter' && document.activeElement === document.body) { e.preventDefault(); U.act(); }
+  if (e.code === 'Space') jump();
   if (e.code === 'KeyJ' || e.code === 'Tab') { e.preventDefault(); U.journal(); }
   if (e.code === 'KeyH') U.journal('Herbarium');
   if (e.code === 'KeyB') toggleBuild();
@@ -123,13 +125,69 @@ function endBuild() {
 U.buildBar.done = endBuild;
 $('#btn-build').onclick = toggleBuild;
 $('#btn-journal').onclick = () => U.journal();
-U.journal.hooks = { quality: W.setQuality, volume: Snd.applyVolumes, sample: k => { if (k === 'sfx') Snd.click(); } };
+U.journal.hooks = { quality: W.setQuality, volume: Snd.applyVolumes, sample: k => { if (k === 'sfx') Snd.click(); }, rename: () => C.rebuild() };
 G.on('line', name => Snd.speak(name));
 function toggleMute() {
   const mute = !U.getSettings().mute;
   U.setSetting('mute', mute); Snd.applyVolumes(); G.toast(mute ? 'Sound off (M)' : 'Sound on');
   const box = $('#set-m'); if (box) box.checked = mute;
 }
+
+// ---------- jumping ----------
+function jump() {
+  if (!player || player.air || player.busy > 0 || U.panelOpen() || U.talking() || C.build.active) return;
+  player.air = true; player.vy = 4.6; player.lift = 0;
+}
+$('#btn-jump').onclick = jump;
+function fall(dt) {
+  if (!player.air) return 0;
+  player.vy -= 13 * dt; player.lift += player.vy * dt;
+  if (player.lift <= 0) { player.lift = 0; player.air = false; Snd.land(); }
+  return player.lift;
+}
+
+// ---------- buildings ----------
+let outside = null; // where the player stood before going in: {key, x, z, yaw}
+function enter(key) {
+  const f = $('#fade');
+  f.classList.add('on'); Snd.door();
+  setTimeout(() => {
+    const room = I.build(key);
+    outside = { key, x: player.pos.x, z: player.pos.z, yaw };
+    setIndoor(room); W.setInside(room.centre);
+    player.pos.x = room.door[0]; player.pos.z = room.door[1] - 1.5; player.heading = player.g.rotation.y = Math.PI;
+    yaw = 0; target.set(player.pos.x, 1, player.pos.z); moveCamera.d = 5;
+    f.classList.remove('on');
+    G.toast(I.INTERIORS[key].name);
+  }, 350);
+}
+function leave() {
+  const f = $('#fade');
+  f.classList.add('on'); Snd.door();
+  setTimeout(() => {
+    setIndoor(null); W.setInside(null);
+    player.pos.x = outside.x; player.pos.z = outside.z; yaw = outside.yaw; resolve(player.pos);
+    target.set(player.pos.x, 1, player.pos.z);
+    outside = null;
+    f.classList.remove('on');
+  }, 350);
+}
+/** The building whose wall the player is standing at, if any. */
+function doorAt() {
+  let best = null, bd = 1.3;
+  for (const d of W.DOORS) {
+    const nx = Math.max(d.x0, Math.min(player.pos.x, d.x1)), nz = Math.max(d.z0, Math.min(player.pos.z, d.z1)), dist = Math.hypot(player.pos.x - nx, player.pos.z - nz);
+    if (dist < bd) { bd = dist; best = d; }
+  }
+  return best && { ...best, d: bd };
+}
+const SPOT = {
+  bank: () => { Snd.door(); U.bankPanel(); },
+  sleep: () => rest(),
+  mill: () => U.millPanel(),
+  bell: () => { Snd.bell(); G.toast('DONG... DONG... The whole valley hears it.'); },
+  board: () => U.noticeBoard(),
+};
 
 // ---------- interaction ----------
 const near = (x, z) => Math.hypot(x - player.pos.x, z - player.pos.z);
@@ -142,6 +200,13 @@ function talkTo(name) {
 }
 function interactables() {
   const out = [], add = (x, z, r, label, fn, bias = 0) => { const d = near(x, z); if (d < r) out.push({ d: d + bias, x, z, label, fn }); };
+  if (outside) { // inside a building
+    const key = outside.key, room = I.build(key);
+    add(room.door[0], room.door[1] + 0.6, 1.6, 'Go outside', leave, 0.2);
+    for (const s of I.INTERIORS[key].spots) { const [x, z] = I.at(key, s.x, s.z); add(x, z, 1.7, s.label, s.do === 'info' ? () => G.toast(s.text) : SPOT[s.do]); }
+    for (const f of Object.values(A.folk)) if (f.indoor === key) add(f.a.pos.x, f.a.pos.z, 2.3, `Talk to ${f.name}`, () => talkTo(f.name));
+    return out.sort((a, b) => a.d - b.d)[0];
+  }
   for (const c of A.customers) {
     if (c.state !== 'waiting') continue;
     const { x, z } = c.a.pos, who = c.name || 'customer', drink = G.cupName(c.order);
@@ -174,10 +239,12 @@ function interactables() {
   });
   const P = W.PLACES;
   add(P.market.x, P.market.z, 3, 'Trade at the market', U.marketPanel, 0.5);
-  add(P.mill.x, P.mill.z, 4, 'Use the mill', U.millPanel, 0.5);
-  add(P.bank.x, P.bank.z, 3, G.bankOpen() ? 'Enter the bank' : `Bank is closed, opens at 0${G.BANK.open}:00`, G.bankOpen() ? () => { Snd.door(); U.bankPanel(); } : null, 0.5);
-  add(P.inn.x, P.inn.z, 3, 'Sleep until morning', rest, 0.5);
-  for (const f of Object.values(A.folk)) if (!f.customer) add(f.a.pos.x, f.a.pos.z, 2.1, `Talk to ${f.name}`, () => talkTo(f.name));
+  const door = doorAt();
+  if (door) {
+    const I0 = I.INTERIORS[door.key], closed = I0.hours && !G.bankOpen();
+    out.push({ d: door.d + 0.4, x: player.pos.x, z: player.pos.z, label: closed ? `${I0.name} is closed, opens at 0${G.BANK.open}:00` : `Enter ${I0.name}`, fn: closed ? null : () => enter(door.key) });
+  }
+  for (const f of Object.values(A.folk)) if (!f.customer && !f.indoor) add(f.a.pos.x, f.a.pos.z, 2.1, `Talk to ${f.name}`, () => talkTo(f.name));
   const fx = Math.sin(player.heading), fz = Math.cos(player.heading);
   for (const o of out) if (o.d > 0.7) o.d -= 0.5 * ((o.x - player.pos.x) * fx + (o.z - player.pos.z) * fz) / Math.max(0.3, near(o.x, o.z));
   return out.sort((a, b) => a.d - b.d)[0];
@@ -191,8 +258,9 @@ function rest() {
 // ---------- labels ----------
 function drawLabels(dt) {
   for (const c of A.customers) {
-    if (c.state !== 'waiting') continue;
     const { x, z } = c.a.pos, k = c.t / c.max, ring = `style="--k:${Math.round(k * 50) * 2}%"`;
+    if (c.state === 'drinking' && c.sayT > 0) { c.sayT -= dt; U.label(c, x, 1.75, z, U.esc(c.say), 'say'); }
+    if (c.state !== 'waiting') continue;
     if (c.sayT > 0) { c.sayT -= dt; U.label(c, x, 1.75, z, U.esc(c.say), 'say'); }
     else U.label(c, x, 1.75, z, c.taken ? `<i class="ring" ${ring}>${U.cupIcon(c.order.id, c.order.iced)}</i><span>${G.cupName(c.order)}${c.order.dessert ? `<br>+ ${ITEMS[c.order.dessert].name}` : ''}</span>` : `<i class="ring" ${ring}><b>!</b></i>`, 'order' + (k < 0.3 ? ' hurry' : ''));
   }
@@ -228,7 +296,7 @@ function movePlayer(dt) {
     vel = 0;
     if (!(player.busy > 0)) player.play('Idle');
   }
-  player.g.position.y = inRoom(player.pos.x, player.pos.z) ? 0.05 : 0;
+  player.g.position.y = (inRoom(player.pos.x, player.pos.z) ? 0.05 : 0) + fall(dt);
 }
 function moveCamera(dt) {
   let d = dist, p = pitch;
@@ -236,16 +304,23 @@ function moveCamera(dt) {
     const R = ROOMS[G.S.cafe.lvl];
     focus.set(0, 0, C.FRONT - R.d / 2 + 1.2);
     d = Math.max(R.d * 1.75, R.w * 1.5 / Math.min(1.5, camera.aspect)) + 3; p = Math.max(1.0, pitch);
-  } else focus.set(player.pos.x, 1.15, player.pos.z);
+  } else focus.set(player.pos.x, 1.15 + (player.lift || 0) * 0.5, player.pos.z);
+  if (outside) { d = Math.min(d, 7); p = Math.max(p, 0.95); } // rooms have no ceiling: look in over the walls
   target.lerp(focus, Math.min(1, dt * 9));
-  dir.set(Math.sin(yaw) * Math.cos(p), Math.sin(p), Math.cos(yaw) * Math.cos(p));
-  const free = C.build.active ? d : Math.max(2.4, rayBoxes(target, dir, d) - 0.4);
+  const aim = q => dir.set(Math.sin(yaw) * Math.cos(q), Math.sin(q), Math.cos(yaw) * Math.cos(q));
+  // A wall right behind the player tilts the camera up to look over it
+  let up = p;
+  if (!C.build.active) while (up < 1.35 && rayBoxes(target, aim(up), d) < Math.min(d, 3.2)) up += 0.1;
+  moveCamera.p += (Math.min(1.35, up) - moveCamera.p) * Math.min(1, dt * 6);
+  aim(C.build.active ? p : moveCamera.p);
+  // Walls stop the camera; it may come close to the player rather than pass through one
+  const free = C.build.active ? d : Math.max(0.7, rayBoxes(target, dir, d) - 0.35);
   moveCamera.d += (Math.min(d, free) - moveCamera.d) * Math.min(1, dt * (free < moveCamera.d ? 14 : 4));
   camera.position.copy(target).addScaledVector(dir, moveCamera.d);
   camera.lookAt(target);
   W.clearView(dt, camera.position, target);
 }
-moveCamera.d = 11;
+moveCamera.d = 11; moveCamera.p = pitch;
 G.on('tray', () => {
   cups.clear();
   G.S.tray.forEach((c, i) => { const m = C.makeCup(c); m.position.set((i - (G.S.tray.length - 1) / 2) * 0.2, 0, 0); cups.add(m); });
@@ -267,7 +342,8 @@ function frame(dt, draw = true) {
     holdMouse();
     U.hud(); U.livePanel();
     U.prompt(U.panelOpen() || U.talking() || C.build.active ? null : interactables());
-    if ((mapT -= dt) <= 0) { mapT = 0.12; U.drawMap({ x: player.pos.x, z: player.pos.z, heading: player.heading }, yaw, A.folk, W.PLACES); }
+    if (summary && !U.panelOpen() && !U.talking() && !C.build.active && !$('#fade').classList.contains('on')) { U.summaryPanel(summary); summary = null; }
+    if ((mapT -= dt) <= 0) { mapT = 0.12; U.drawMap({ x: player.pos.x, z: player.pos.z, heading: player.heading }, yaw, A.folk, W.PLACES, outside && I.INTERIORS[outside.key].name); }
     if ((saveT -= dt) <= 0) { saveT = 20; persist(); }
   } else {
     yaw = 0.35 + Math.sin(time * 0.05) * 0.5;
@@ -287,7 +363,9 @@ function loop(t) {
   last = t;
   frame(dt);
 }
-function persist() { if (playing) { G.S.pos = [player.pos.x, player.pos.z]; if (!C.build.moving) G.save(); } }
+let summary = null; // the day that just ended, shown once nothing else is open
+G.on('summary', r => { if (playing) summary = r; });
+function persist() { if (playing) { G.S.pos = outside ? [outside.x, outside.z] : [player.pos.x, player.pos.z]; if (!C.build.moving) G.save(); } }
 addEventListener('pagehide', persist);
 document.addEventListener('visibilitychange', () => { if (document.hidden) persist(); });
 
@@ -328,15 +406,30 @@ function setupTitle() {
   };
   const turn = d => { avatar = (avatar + d + AVATARS.length) % AVATARS.length; show(); };
   $('#prev').onclick = () => turn(-1); $('#next').onclick = () => turn(1);
-  $('#btn-continue').hidden = !G.hasSave();
-  $('#btn-continue').onclick = () => { if (G.load()) begin(); else G.toast('The save could not be read'); };
-  $('#btn-new').onclick = () => { $('#menu').hidden = true; $('#create').hidden = false; $('#overwrite').hidden = !G.hasSave(); show(); $('#pname').focus(); };
+  let newSlot = 1;
+  const play = n => { if (G.load(n)) begin(); else G.toast('The save could not be read'); };
+  const slots = () => {
+    const list = G.saves(), last = G.latest();
+    $('#btn-continue').hidden = !last;
+    $('#btn-continue').onclick = () => play(last);
+    $('#slots').innerHTML = list.map((s, i) => s
+      ? `<div class="slot"><div class="grow"><b>${U.esc(s.cafe)}</b><small>${U.esc(s.name)}, ${s.date}, ${s.gold} gold</small></div><button class="main" data-play="${s.slot}">Play</button><button class="plain" data-del="${s.slot}" aria-label="Delete save ${s.slot}">Delete</button></div>`
+      : `<div class="slot empty"><div class="grow"><b>Empty slot</b><small>Slot ${i + 1}</small></div><button data-new="${i + 1}">New game</button></div>`).join('');
+  };
+  $('#slots').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.play) play(+b.dataset.play);
+    else if (b.dataset.del) { if (confirm(`Delete the save in slot ${b.dataset.del}? This cannot be undone.`)) { G.deleteSave(+b.dataset.del); slots(); } }
+    else if (b.dataset.new) { newSlot = +b.dataset.new; $('#menu').hidden = true; $('#create').hidden = false; show(); $('#pname').focus(); }
+  };
+  slots();
   $('#btn-back').onclick = () => { $('#menu').hidden = false; $('#create').hidden = true; };
   $('#create').onsubmit = e => {
     e.preventDefault();
-    G.newGame($('#pname').value.trim() || 'Barista', AVATARS[avatar]);
+    G.newGame($('#pname').value.trim() || 'Barista', AVATARS[avatar], $('#cname').value.trim(), newSlot);
     begin(); G.save();
-    G.toast(`Welcome to town, ${G.S.name}!`);
+    G.toast(`Welcome to town, ${G.S.name}! ${G.S.cafeName} is yours.`);
   };
 }
 

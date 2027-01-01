@@ -8,6 +8,11 @@
     { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
     { "dugum": "gece", "oncelik": 25, "gunlukTek": true, "kosul": { "zaman": "gece" } },
     { "dugum": "sonbahar", "oncelik": 20, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
+    { "dugum": "kalp9_sergi", "oncelik": 92, "tekSeferlik": true, "kosul": { "minKalp": 9 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
     { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
     { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
     { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
@@ -42,6 +47,7 @@
       "secenekler": [
         { "metin": "What are you drawing?", "hedef": "ne_ciziyorsun", "iliski": 3 },
         { "metin": "Lovely weather, isn't it?", "hedef": "hava_sohbet", "iliski": 0 },
+        { "metin": "Would you like a cup of tea while you work?", "hedef": "soguk_teklif", "iliski": 1 },
         { "metin": "I won't interrupt you." }
       ]
     },
@@ -72,6 +78,8 @@
         { "metin": "What's your favorite color?", "hedef": "renk", "iliski": 2 },
         { "metin": "Paint the color of tea?", "hedef": "cay_rengi", "iliski": 2 },
         { "metin": "Why do you always work alone?", "hedef": "yalniz", "iliski": 1 },
+        { "metin": "How is the painting going?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "Have you painted anyone in town lately?", "hedef": "kasaba", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -102,7 +110,9 @@
       "secenekler": [
         { "metin": "Let's see it!", "hedef": "yeni_eser", "iliski": 2 },
         { "metin": "What inspired you today?", "hedef": "ilham", "iliski": 2 },
-        { "metin": "It's nice spending time with you.", "iliski": 2 }
+        { "metin": "It's nice spending time with you.", "iliski": 2 },
+        { "metin": "What are you working on?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "Tell me about the town, through a painter's eyes.", "hedef": "kasaba", "iliski": 2 }
       ]
     },
     {
@@ -160,6 +170,99 @@
       "secenekler": [
         { "metin": "Go. The town will wait for you, and so will the cafe.", "iliski": 5, "bayrak": "sergi_git" },
         { "metin": "Let's hold the exhibition here, at the cafe!", "iliski": 5, "bayrak": "sergi_kafe" }
+      ]
+    },
+    {
+      "id": "soguk_teklif",
+      "metinler": ["...Lavender. Yes. Without talking, if that is alright."],
+      "secenekler": [{ "metin": "Of course.", "iliski": 2 }]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": [
+        "I scraped the canvas clean again. Third time this week.",
+        "Today the painting painted itself. I just held the brush. It doesn't happen often."
+      ],
+      "secenekler": [
+        { "metin": "Why did you scrape it?", "hedef": "kazima", "iliski": 2 },
+        { "metin": "That sounds like a good day.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kazima",
+      "metinler": ["It was correct. Correct is boring. I want it to feel the way your tea tastes."],
+      "secenekler": [{ "metin": "I'm flattered.", "iliski": 2 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": [
+        "Gracie asked me to draw plants for her paper. Leaves are harder than faces.",
+        "Conrad let me paint his boat. He didn't say a word for three hours. The best model I've ever had.",
+        "Amelia wants a portrait. In her best hat. I am afraid of the hat."
+      ],
+      "secenekler": [
+        { "metin": "That sounds interesting.", "iliski": 1 },
+        { "metin": "Who would you most like to paint?", "hedef": "kimi", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "kimi",
+      "metinler": ["...You. Behind the counter. But don't stand still, that would ruin it."],
+      "secenekler": [{ "metin": "I'll keep moving.", "iliski": 2 }]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring green is too loud. Give it a week, it'll soften. Then I'll paint it."],
+      "secenekler": [
+        { "metin": "Is there a color you dislike?", "hedef": "renk_sevmez", "iliski": 2 },
+        { "metin": "I'll wait with you.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "renk_sevmez",
+      "metinler": ["Bright orange. It shouts. ...Though the rosehips are starting to change my mind."],
+      "secenekler": [{ "metin": "Give it a chance.", "iliski": 1 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Summer light is flat at noon. Everything looks like a poster. I only paint at dawn and dusk now."],
+      "secenekler": [
+        { "metin": "So that's why you're up so early.", "iliski": 2 },
+        { "metin": "The cafe looks lovely at dusk.", "hedef": "yaz_aksam", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "yaz_aksam",
+      "metinler": ["It does. The windows turn gold first. I've noticed."],
+      "secenekler": [{ "metin": "Come and paint it sometime.", "iliski": 1 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["Snow erases everything. A white page. Frightening and wonderful."],
+      "secenekler": [
+        { "metin": "What would you paint on it?", "hedef": "kis_sayfa", "iliski": 2 },
+        { "metin": "Stay warm, Julian.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kis_sayfa",
+      "metinler": ["Footprints. Yours, probably. You walk to the cafe every morning in a straight line."],
+      "secenekler": [{ "metin": "You've been watching?", "iliski": 1 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}. So many colors in one square. I brought a sketchbook. I will probably just stand here all day."],
+      "secenekler": [
+        { "metin": "Sketch the crowd at the cafe!", "iliski": 2 },
+        { "metin": "Don't forget to enjoy it too.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "kalp9_sergi",
+      "metinler": ["I painted twelve pictures this year. Eleven of them have the cafe in them somewhere. A window, a cup, your apron. I didn't plan it. I think this town became home."],
+      "secenekler": [
+        { "metin": "Then let's hang them in {kafe}.", "iliski": 5, "bayrak": "sergi_kafe" },
+        { "metin": "You're home, Julian.", "iliski": 5 }
       ]
     },
     {

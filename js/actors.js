@@ -1,9 +1,10 @@
 // Everyone who walks: player avatar, townsfolk, customers.
 import { T, scene, character, clips, EXITS } from './world.js';
 import { findPath } from './nav.js';
-import { S, on, emit, rollOrder, pay, toast, serve } from './state.js';
+import { S, on, emit, rollOrder, pay, toast, serve, season, festival, walkedOut } from './state.js';
 import { TOWNSFOLK, VISITORS } from './data.js';
 import { freeSeat, payPoint, seatCount, makeCup, FRONT } from './cafe.js';
+import { INTERIORS, at } from './interiors.js';
 
 const SCALE = 0.53;
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -75,16 +76,22 @@ export class Actor {
 // ---------- townsfolk ----------
 export const folk = {};
 export function spawnFolk() {
-  for (const [name, t] of Object.entries(TOWNSFOLK)) folk[name] = { name, a: new Actor(t.model, ...t.home), wait: 3 + Math.random() * 12 };
+  for (const [name, t] of Object.entries(TOWNSFOLK)) {
+    const post = t.indoor && INTERIORS[t.indoor].npc, [x, z] = post ? at(t.indoor, post[1], post[2]) : t.home;
+    const f = folk[name] = { name, a: new Actor(t.model, x, z), wait: 3 + Math.random() * 12, indoor: t.indoor };
+    if (post) { f.a.heading = f.a.g.rotation.y = post[3] * Math.PI / 180; f.a.g.position.y = 0.05; f.post = f.a.heading; }
+  }
 }
-const SPOTS = [[-3, 3.6], [4, -3.6], [1.6, 11], [13, 5.4], [-9, 5.6], [-23, 9.6], [3.6, 24], [-7, -11.4], [8, -11.4], [27, 3.6], [15.6, 11.4], [-32, 4.6]];
+const SPOTS = [[-3, 3.6], [4, -3.6], [1.6, 11], [13, 5.4], [-9, 5.6], [-23, 9.6], [3.6, 24], [-7, -11.4], [8, -11.4], [27, 3.6], [15.6, 11.4], [-32, 4.6], [0, 47], [-3, 55], [4, 55]];
 function updateFolk(f, dt) {
   f.a.update(dt);
+  if (f.indoor) { if (!f.talking) f.a.heading = f.post; return; } // at work, behind their counter
   if (f.customer || f.talking || f.a.path) return;
   f.wait -= dt;
   if (f.wait > 0) return;
-  const [x, z] = Math.random() < 0.4 ? TOWNSFOLK[f.name].home : pick(SPOTS);
-  f.a.goto(x + Math.random() - 0.5, z + Math.random() - 0.5, () => { f.wait = 8 + Math.random() * 22; f.a.heading = Math.random() * 6.3; });
+  const night = S.hour >= 22 || S.hour < 6; // at night everyone stays near home
+  const [x, z] = night || Math.random() < 0.4 ? TOWNSFOLK[f.name].home : pick(SPOTS);
+  f.a.goto(x + Math.random() - 0.5, z + Math.random() - 0.5, () => { f.wait = night ? 40 : 8 + Math.random() * 22; f.a.heading = Math.random() * 6.3; });
 }
 export function face(actor, p) { actor.heading = Math.atan2(p.x - actor.pos.x, p.z - actor.pos.z); }
 
@@ -99,7 +106,7 @@ function spawnCustomer() {
   if (!shopOpen() || customers.length >= Math.min(7, 2 + Math.ceil(seatCount() / 3))) return;
   const seat = freeSeat();
   if (!seat) return;
-  const idle = Object.values(folk).filter(f => !f.customer && !f.talking);
+  const idle = Object.values(folk).filter(f => !f.customer && !f.talking && !f.indoor);
   const f = Math.random() < 0.5 && idle.length ? pick(idle) : null;
   const e = pick(EXITS);
   const model = f ? TOWNSFOLK[f.name].model : pick(VISITORS), a = f ? f.a : new Actor(model, ...e);
@@ -119,15 +126,24 @@ function sit(c) {
   c.state = 'waiting';
   c.order = rollOrder(dialogues[c.name]?.favoriIcecek);
   c.taken = false;
-  c.max = c.t = 55 + Math.random() * 25;
+  c.max = c.t = (55 + Math.random() * 25) * season().patience;
   emit('guest', [c.seat.x, c.seat.z]);
 }
 export function takeOrder(c) {
   c.taken = true;
   c.t = Math.min(c.max, c.t + 15);
 }
+const THANKS = [
+  ['That was quick! Lovely.', 'Perfect, just what I wanted!', 'Wonderful service, thank you!'],
+  ['Thank you.', 'Ah, there it is. Thanks.', 'Smells good, thank you.'],
+  ['Finally...', 'That took a while.', 'I almost gave up on it.'],
+];
 export function serveTo(c) {
-  if (c.state !== 'waiting' || !serve(c.order)) return false;
+  if (c.state !== 'waiting') return false;
+  const mood = Math.max(0, c.t / c.max);
+  if (!serve(c.order)) return false;
+  c.mood = mood;
+  c.say = pick(THANKS[mood > 0.5 ? 0 : mood > 0.2 ? 1 : 2]); c.sayT = 2.5;
   c.state = 'drinking'; c.t = 7 + Math.random() * 5;
   c.cup = makeCup(c.order);
   c.cup.position.set(c.seat.cup[0], 0.74, c.seat.cup[1]);
@@ -150,14 +166,18 @@ function updateCustomer(c, dt) {
   if (c.state === 'waiting') {
     if (!c.seat.valid()) return leave(c);
     c.t -= dt;
-    if (c.t <= 0) { toast(`${c.name || 'A customer'} got tired of waiting`); leave(c); }
+    if (c.t <= 0) { toast(`${c.name || 'A customer'} got tired of waiting`); walkedOut(c.name); leave(c); }
   } else if (c.state === 'drinking' && (c.t -= dt) <= 0 && !customers.some(o => o.state === 'paying')) { // one at a time at the register
     scene.remove(c.cup); c.cup = null;
     c.a.g.position.y = 0;
     c.seat.release();
     const p = payPoint();
     c.state = 'paying';
-    const done = () => { toast(`+${pay(c.order, c.name)} gold${c.name ? ` from ${c.name}` : ''}`); c.paid = true; c.t = 0.9; };
+    const done = () => {
+      const total = pay(c.order, c.name, c.mood);
+      toast(`+${total} gold${c.name ? ` from ${c.name}` : ''}${c.order.tip ? ` (${c.order.tip} tip)` : ''}`);
+      c.paid = true; c.t = 0.9;
+    };
     if (p) c.a.goto(p.x, p.z, done, p.rot); else done();
   } else if (c.state === 'paying' && c.paid && (c.t -= dt) <= 0) leave(c);
 }
@@ -171,5 +191,5 @@ export function updateActors(dt, frozen) {
   }
   for (const f of Object.values(folk)) updateFolk(f, dt);
   for (const c of [...customers]) updateCustomer(c, dt);
-  if ((spawnT -= dt) <= 0) { spawnT = 6 + Math.random() * 6; spawnCustomer(); }
+  if ((spawnT -= dt) <= 0) { spawnT = (6 + Math.random() * 6) / (season().rate * (festival() ? 1.6 : 1)); spawnCustomer(); }
 }

@@ -1,0 +1,135 @@
+{
+  "karakter": "Hana",
+  "favoriIcecek": "Mint Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp4_kitap", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 4 } },
+    { "dugum": "kalp8_yazar", "oncelik": 88, "tekSeferlik": true, "kosul": { "minKalp": 8 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "aksam", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "aksam" } },
+    { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["Shh. ...Oh, it's you. The tea person. I'm Hana, I keep the library. You may speak, but only in full sentences and never about the ending of a book."],
+      "secenekler": [
+        { "metin": "Deal. What would you recommend for a new cafe owner?", "hedef": "oneri", "iliski": 3 },
+        { "metin": "That's a lot of rules.", "hedef": "tanisma_kural", "iliski": 1 },
+        { "metin": "I'll be quiet. Nice to meet you.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "tanisma_kural",
+      "metinler": ["Only two. The third is: return books on time. I know where you live. Well, where you work."],
+      "secenekler": [{ "metin": "Noted.", "iliski": 1 }]
+    },
+    {
+      "id": "oneri",
+      "metinler": ["'A Hundred Herbs of the Valley'. Chapter four is about teas for sleepless people. You will meet a lot of those."],
+      "secenekler": [{ "metin": "I'll read it tonight.", "iliski": 2 }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": ["Hello. Whisper, please.", "Oh. Good day. Looking for something in particular?"],
+      "secenekler": [
+        { "metin": "Can you recommend a book?", "hedef": "oneri", "iliski": 2 },
+        { "metin": "What are you reading?", "hedef": "okuyor", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": ["Ah, my favorite interruption.", "You're back. I was just at a very good part, so this had better be worth it. ...It usually is."],
+      "secenekler": [
+        { "metin": "What are you reading today?", "hedef": "okuyor", "iliski": 2 },
+        { "metin": "Who borrows the most books?", "hedef": "kasaba", "iliski": 2 },
+        { "metin": "Why did you become a librarian?", "hedef": "neden", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": ["I saved a book for you. Don't ask how I knew you'd like it. I simply know.", "There you are. The library felt too quiet, and that's saying something."],
+      "secenekler": [
+        { "metin": "What book did you save?", "hedef": "kitap_sakli", "iliski": 2 },
+        { "metin": "Any library gossip?", "hedef": "kasaba", "iliski": 2 },
+        { "metin": "I like our chats, Hana.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "okuyor",
+      "metinler": ["A mystery. The gardener did it. No, I'm joking, I haven't finished it. Probably the gardener, though.", "A book of old recipes. One says 'add tea until the soup is happy'. I find that very scientific."],
+      "secenekler": [
+        { "metin": "Tell me when you find out!", "iliski": 1 },
+        { "metin": "Lend it to me when you're done.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "neden",
+      "metinler": ["Books are people who never interrupt. But lately I've noticed the best stories happen at your cafe. I'm reconsidering everything."],
+      "secenekler": [{ "metin": "Come and write one there.", "iliski": 2 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": ["Sophie borrows forty books a week for her class and returns thirty-nine. I've started a file.", "Julian only borrows books with pictures of the sea. Conrad only borrows books without any pictures at all. Make of that what you will."],
+      "secenekler": [
+        { "metin": "You know everyone through their books.", "iliski": 2 },
+        { "metin": "Ha! Keep the files coming.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kitap_sakli",
+      "metinler": ["'The Teahouse at the End of the Road.' It's about a small cafe that changes a whole town. I can't imagine why it made me think of you."],
+      "secenekler": [{ "metin": "Thank you, Hana. I'll read every page.", "iliski": 3 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Rain is the best reading weather. I'd close the doors and read all day, but someone always comes in dripping."],
+      "secenekler": [{ "metin": "Sorry, I'll wipe my feet.", "iliski": 2 }]
+    },
+    {
+      "id": "aksam",
+      "metinler": ["Evening. The lamps are on, the chairs are empty. I pretend the library is a ship and the books are the crew."],
+      "secenekler": [{ "metin": "Aye aye, captain.", "iliski": 2 }]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn is when people remember books exist. Long nights, short days. My favorite season, obviously."],
+      "secenekler": [{ "metin": "Mine too, for the tea.", "iliski": 2 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["In winter the library is full of people who say they came to read and actually came to sit by the stove. I allow it."],
+      "secenekler": [{ "metin": "That's very kind.", "iliski": 2 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}. I'm reading stories aloud to the children on the square. If you hear a dragon roar, that's me."],
+      "secenekler": [
+        { "metin": "I'll come and listen!", "iliski": 2 },
+        { "metin": "Roar loudly!", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kalp4_kitap",
+      "metinler": ["Here. An old herbal from the back shelves, nobody has borrowed it in sixty years. It has a pressed mint leaf inside. Keep it. And this mint, from the library garden."],
+      "secenekler": [{ "metin": "Hana, thank you! I'll take good care of it.", "iliski": 3, "esya": "Mint", "esyaAdet": 3 }]
+    },
+    {
+      "id": "kalp8_yazar",
+      "metinler": ["I have a confession. I'm writing a book. It's about a valley, a cafe and the odd people who drink tea there. You're in it. You're the only character I haven't had to make up."],
+      "secenekler": [{ "metin": "I'd be honored to be in your book.", "iliski": 5, "bayrak": "hana_kitap" }]
+    },
+    {
+      "id": "siparis",
+      "metinler": ["A {icecek}, please. I'll read while I wait. Don't take it personally.", "One {icecek}. And a quiet corner, if you have one."],
+      "secenekler": []
+    }
+  ]
+}

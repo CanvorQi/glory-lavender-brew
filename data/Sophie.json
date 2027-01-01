@@ -8,6 +8,11 @@
     { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
     { "dugum": "aksam", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "aksam" } },
     { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "kalp8_okul", "oncelik": 88, "tekSeferlik": true, "kosul": { "minKalp": 8 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
     { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
     { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
     { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
@@ -35,12 +40,13 @@
         { "metin": "The mill and desserts", "hedef": "ders_degirmen", "iliski": 1 },
         { "metin": "Making friends in town", "hedef": "ders_dostluk", "iliski": 1 },
         { "metin": "The Herbarium", "hedef": "ders_herbaryum", "iliski": 1 },
+        { "metin": "Seasons and festivals", "hedef": "ders_mevsim", "iliski": 1 },
         { "metin": "That's enough for now, thanks!" }
       ]
     },
     {
       "id": "ders_demleme",
-      "metinler": ["Lesson one: right-click the tea brewer and pick one of the herbs in your inventory. When it's done, a cup appears on top of the machine. Pick it up with E, then look at a customer waiting for their order and press E again. Easy, right?"],
+      "metinler": ["Lesson one: walk up to the tea brewer, press E and pick one of your herbs. When it's done, press E at the brewer again to put the cups on your tray. Then take a customer's order with E and serve them the same way. The quicker you serve, the bigger the tip. Easy, right?"],
       "secenekler": [
         { "metin": "Another topic!", "hedef": "rehber" },
         { "metin": "Got it, thanks!" }
@@ -48,7 +54,7 @@
     },
     {
       "id": "ders_tarla",
-      "metinler": ["Lesson two: left-click an empty patch of soil on the farm and pick a seed from your inventory. When the plant has grown, click it again to harvest. If you have no seeds, you can buy them at the market. Remember: one seed gives more than one crop!"],
+      "metinler": ["Lesson two: stand at an empty patch of soil on the farm, press E and pick a seed. When the plant has grown, press E again to harvest. If you have no seeds, buy them at the market. Remember: one seed gives more than one crop, and in autumn even more!"],
       "secenekler": [
         { "metin": "Another topic!", "hedef": "rehber" },
         { "metin": "Got it, thanks!" }
@@ -56,7 +62,7 @@
     },
     {
       "id": "ders_degirmen",
-      "metinler": ["Lesson three: walk up to the mill and right-click it. Grind wheat into flour, then mix flour with herbs to make desserts. Production keeps going while you do other things. Customers sometimes want a dessert with their drink; if you have one in your inventory it's served automatically and you earn extra!"],
+      "metinler": ["Lesson three: walk up to the mill and press E. Grind wheat into flour, then mix flour with herbs to make desserts. Production keeps going while you do other things. Customers sometimes want a dessert with their drink; if you have one in your inventory it's served automatically and you earn extra!"],
       "secenekler": [
         { "metin": "Another topic!", "hedef": "rehber" },
         { "metin": "Got it, thanks!" }
@@ -64,7 +70,7 @@
     },
     {
       "id": "ders_dostluk",
-      "metinler": ["Lesson four: talk to people every day, bring them their orders, listen to them. As the hearts go up, they'll open up to you and sometimes even give you gifts. But careful, rude answers break hearts!"],
+      "metinler": ["Lesson four: talk to people every day, bring them their orders, listen to them. Bring them a little gift once a day; everyone has favorites, so pay attention to how they react. Sometimes they'll ask you for something, too. Friends open up and even give you presents. But careful, rude answers hurt!"],
       "secenekler": [
         { "metin": "Another topic!", "hedef": "rehber" },
         { "metin": "Got it, thanks!" }
@@ -79,11 +85,20 @@
       ]
     },
     {
+      "id": "ders_mevsim",
+      "metinler": ["Lesson six: every season has its own rhythm. Spring brings showers, summer brings crowds who love iced tea, autumn gives bigger harvests and winter makes hot drinks precious. Each season a few teas are specials and sell for more. And the last day of every season is a festival: lots of guests, doubled tips! Your journal has the details."],
+      "secenekler": [
+        { "metin": "Another topic!", "hedef": "rehber" },
+        { "metin": "Got it, thanks!" }
+      ]
+    },
+    {
       "id": "selam_soguk",
       "metinler": ["Hello! I'm grading homework right now, but I always have time for you.", "Hi! The students were so naughty today, ugh!"],
       "secenekler": [
         { "metin": "Could you give me another lesson?", "hedef": "rehber", "iliski": 2 },
         { "metin": "What did the students do?", "hedef": "yaramaz", "iliski": 3 },
+        { "metin": "How was class today?", "hedef": "is_gunu", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -99,6 +114,8 @@
         { "metin": "What did you learn?", "hedef": "bilgi", "iliski": 2 },
         { "metin": "Another lesson, please!", "hedef": "rehber", "iliski": 1 },
         { "metin": "Why did you choose to become a teacher?", "hedef": "neden_ogretmen", "iliski": 2 },
+        { "metin": "How was class today?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "What's new in town?", "hedef": "kasaba", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -125,7 +142,9 @@
       "secenekler": [
         { "metin": "Today you learn and I teach: I made a new dessert!", "hedef": "tatli", "iliski": 2 },
         { "metin": "Another lesson, please!", "hedef": "rehber", "iliski": 1 },
-        { "metin": "It's good to see you, Sophie.", "iliski": 2 }
+        { "metin": "It's good to see you, Sophie.", "iliski": 2 },
+        { "metin": "Tell me about your day!", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "Who visited the school lately?", "hedef": "kasaba", "iliski": 2 }
       ]
     },
     {
@@ -165,6 +184,94 @@
       "secenekler": [
         { "metin": "I'm going to hang this letter on the cafe wall.", "iliski": 5 },
         { "metin": "This cafe wouldn't be complete without them.", "iliski": 5 }
+      ]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": [
+        "We did fractions today. With pie. Nobody forgot a thing.",
+        "A student asked me why the sky is blue. I told him. Then he asked why tea is brown."
+      ],
+      "secenekler": [
+        { "metin": "So why is tea brown?", "hedef": "cay_kahve", "iliski": 2 },
+        { "metin": "Teaching sounds fun.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "cay_kahve",
+      "metinler": ["Tannins! They come out of the leaves in hot water. The longer you steep, the darker. See? Now you are a student too."],
+      "secenekler": [{ "metin": "Do I get a gold star?", "iliski": 2 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": [
+        "Gracie gave a guest lesson on mushrooms. Three children want to be botanists now.",
+        "Walter made new desks for the school. They don't squeak. It's eerie.",
+        "Julian painted a mural in the classroom. The kids call it 'the purple cafe'."
+      ],
+      "secenekler": [
+        { "metin": "The whole town helps your school.", "iliski": 1 },
+        { "metin": "Which student reminds you of yourself?", "hedef": "ogrenci", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "ogrenci",
+      "metinler": ["The one who asks 'why' after every answer. I was unbearable. I still am!"],
+      "secenekler": [{ "metin": "Never change.", "iliski": 2 }]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring! My class is growing seedlings on the windowsill. Half of them are named after you."],
+      "secenekler": [
+        { "metin": "I'm honored!", "iliski": 2 },
+        { "metin": "What are the other half called?", "hedef": "bahar_isim", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "bahar_isim",
+      "metinler": ["Mostly 'Cookie'. Children have clear priorities."],
+      "secenekler": [{ "metin": "Smart kids.", "iliski": 2 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Summer holidays! No homework to grade. I don't know what to do with my hands!"],
+      "secenekler": [
+        { "metin": "Come help me at the cafe!", "hedef": "yaz_yardim", "iliski": 2 },
+        { "metin": "Read a book in the shade.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yaz_yardim",
+      "metinler": ["Really? I could write the menu on the board in my best handwriting!"],
+      "secenekler": [{ "metin": "You're hired.", "iliski": 2 }]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn, the new school year! Fresh notebooks, sharp pencils. I love the smell of it."],
+      "secenekler": [
+        { "metin": "Good luck with the new class!", "iliski": 2 },
+        { "metin": "What will you teach first?", "hedef": "sonbahar_ders", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "sonbahar_ders",
+      "metinler": ["Plants of the valley! With a trip to your farm, if you'll have us."],
+      "secenekler": [{ "metin": "Of course!", "iliski": 2 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}! The children are putting on a little show. I've heard the song forty times. Please come and listen, it's adorable."],
+      "secenekler": [
+        { "metin": "I wouldn't miss it!", "iliski": 2 },
+        { "metin": "Only forty times?", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kalp8_okul",
+      "metinler": ["The class voted. Our school trip this year is... {kafe}! They want to see the brewer and the fridge and, most of all, the cookies. Will you have us?"],
+      "secenekler": [
+        { "metin": "I'll bake the biggest batch ever!", "iliski": 4, "bayrak": "okul_gezisi" },
+        { "metin": "Bring them all!", "iliski": 4, "bayrak": "okul_gezisi" }
       ]
     },
     {

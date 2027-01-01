@@ -8,6 +8,11 @@
     { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
     { "dugum": "sabah", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "sabah" } },
     { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "kalp9_isim", "oncelik": 92, "tekSeferlik": true, "kosul": { "minKalp": 9 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
     { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
     { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
     { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
@@ -41,6 +46,7 @@
       "secenekler": [
         { "metin": "Which plant are you studying?", "hedef": "inceleme", "iliski": 3 },
         { "metin": "Could you give me a tip about the herbarium?", "hedef": "ipucu", "iliski": 2 },
+        { "metin": "Need a hand with your samples?", "hedef": "soguk_teklif", "iliski": 1 },
         { "metin": "I won't keep you busy." }
       ]
     },
@@ -75,6 +81,8 @@
         { "metin": "What did you discover?", "hedef": "kesif", "iliski": 2 },
         { "metin": "Why did you actually come to this town?", "hedef": "neden_geldi", "iliski": 2 },
         { "metin": "I need another tip.", "hedef": "ipucu", "iliski": 1 },
+        { "metin": "How is the research going?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "Who in town helps you?", "hedef": "kasaba", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -103,7 +111,9 @@
       "secenekler": [
         { "metin": "I made a new dessert and added it to the herbarium.", "hedef": "tatli_tepki", "iliski": 2 },
         { "metin": "How's your paper going?", "hedef": "makale", "iliski": 2, "kosul": { "bayrakVar": "makale_ortak" } },
-        { "metin": "I'd love to go plant hunting with you.", "iliski": 2 }
+        { "metin": "I'd love to go plant hunting with you.", "iliski": 2 },
+        { "metin": "Any news from the lab?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "You've made lots of friends here.", "hedef": "kasaba", "iliski": 2 }
       ]
     },
     {
@@ -148,6 +158,104 @@
         { "metin": "I'd be honored!", "iliski": 5, "bayrak": "makale_ortak" },
         { "metin": "Just mentioning the cafe's name is enough.", "iliski": 3, "bayrak": "makale_ortak" }
       ]
+    },
+    {
+      "id": "soguk_teklif",
+      "metinler": ["Could you hold this jar? ...Perfect! You have steady hands. Barista hands."],
+      "secenekler": [{ "metin": "Happy to help.", "iliski": 2 }]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": [
+        "I dropped a sample tray in the stream. So today I am studying stream water!",
+        "The microscope fogged up, so I'm drawing leaves instead. It's very calming."
+      ],
+      "secenekler": [
+        { "metin": "Always looking on the bright side!", "iliski": 1 },
+        { "metin": "What's the hardest part of research?", "hedef": "zor", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "zor",
+      "metinler": ["Waiting. Plants won't hurry for you. A bit like your brewer, right?"],
+      "secenekler": [{ "metin": "Exactly like my brewer.", "iliski": 1 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": [
+        "Stefan told me which corner of his field floods every spring. He pretended it was an accident that he told me.",
+        "Melina lets me test her vegetables. For science. I give the good ones back. Mostly.",
+        "Julian drew me a fern so precisely I could count the spores."
+      ],
+      "secenekler": [
+        { "metin": "Everyone helps you!", "iliski": 1 },
+        { "metin": "Was it hard to settle in?", "hedef": "dost", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "dost",
+      "metinler": ["When I first came, I thought I'd only talk to plants. Turns out people grow too, if you water them with tea."],
+      "secenekler": [{ "metin": "That's going in my herbarium.", "iliski": 2 }]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring! Sprouts everywhere! I've labeled forty-two so far and it isn't even lunchtime!"],
+      "secenekler": [
+        { "metin": "Which one is your favorite?", "hedef": "bahar_fav", "iliski": 2 },
+        { "metin": "Forty-two! Impressive.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "bahar_fav",
+      "metinler": ["Lemon balm. Rub a leaf and smell your fingers. Go on! ...See? Sunshine."],
+      "secenekler": [{ "metin": "It really is sunshine.", "iliski": 2 }]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn is seed season. I keep them in little envelopes. My room looks like a post office."],
+      "secenekler": [
+        { "metin": "Would rosehip grow well now?", "hedef": "sonbahar_kusburnu", "iliski": 2 },
+        { "metin": "Label them well!", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "sonbahar_kusburnu",
+      "metinler": ["It loves this soil in autumn! Plant it now and you'll have the best winter tea in the valley."],
+      "secenekler": [{ "metin": "Noted, doctor.", "iliski": 1 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["Winter is for writing. All my notes from the year, finally turned into sentences. And hot chamomile, lots of it."],
+      "secenekler": [
+        { "metin": "Can I read it when it is done?", "iliski": 2 },
+        { "metin": "What did you learn this year?", "hedef": "kis_ogrendi", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "kis_ogrendi",
+      "metinler": ["That people here treat herbs like old friends. And that a cafe can be a laboratory, if the barista is curious."],
+      "secenekler": [{ "metin": "I'm learning from you too.", "iliski": 2 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}! I'm running a little stall: guess the herb by its smell! Want to try? ...That's sage. You got it! Of course you did."],
+      "secenekler": [
+        { "metin": "I've had lots of practice!", "iliski": 2 },
+        { "metin": "Your stall is a great idea.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kalp9_isim",
+      "metinler": ["I found it! A new kind of wild lavender, just past the mill. I get to name it, and I want to name it after your cafe. Lavandula {kafe}! Is that alright?"],
+      "secenekler": [
+        { "metin": "I'd be honored!", "iliski": 5, "bayrak": "bitki_isim", "esya": "Lavender", "esyaAdet": 3 },
+        { "metin": "Name it after yourself, you found it!", "hedef": "isim_itiraz", "iliski": 3 }
+      ]
+    },
+    {
+      "id": "isim_itiraz",
+      "metinler": ["No, no. I'd never have looked so hard without your questions. It's yours. Decision made! Here, some seeds from the first bush."],
+      "secenekler": [{ "metin": "Thank you, Gracie.", "iliski": 2, "bayrak": "bitki_isim", "esya": "Lavender", "esyaAdet": 3 }]
     },
     {
       "id": "siparis",

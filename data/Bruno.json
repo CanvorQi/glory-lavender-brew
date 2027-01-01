@@ -1,0 +1,153 @@
+{
+  "karakter": "Bruno",
+  "favoriIcecek": "Rosehip Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp4_at", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 4 } },
+    { "dugum": "kalp7_caydanlik", "oncelik": 86, "tekSeferlik": true, "kosul": { "minKalp": 7 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "sabah", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "sabah" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["HA! A new face! Come in, mind the sparks. Bruno. I make horseshoes, hinges, nails and, once, a very small crown for Sophie's school play."],
+      "secenekler": [
+        { "metin": "A crown? I'd love to see that!", "hedef": "tanisma_tac", "iliski": 3 },
+        { "metin": "It's very loud in here.", "hedef": "tanisma_gurultu", "iliski": 1 },
+        { "metin": "Nice to meet you, Bruno.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_tac",
+      "metinler": ["The boy who wore it refused to take it off for a week. Slept in it. Best review I ever got."],
+      "secenekler": [{ "metin": "That's wonderful.", "iliski": 2 }]
+    },
+    {
+      "id": "tanisma_gurultu",
+      "metinler": ["LOUD? This is a whisper! You should hear me when I sneeze."],
+      "secenekler": [{ "metin": "I'll keep my distance then.", "iliski": 1 }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": ["Hey! Don't touch the anvil, it's hot.", "Barista! Back for more sparks?"],
+      "secenekler": [
+        { "metin": "What are you forging today?", "hedef": "is_gunu", "iliski": 2 },
+        { "metin": "Why did you become a blacksmith?", "hedef": "neden", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": ["HA! My favorite tea-maker! Grab a stool.", "You again! Good. I need someone to hum with."],
+      "secenekler": [
+        { "metin": "What's on the anvil today?", "hedef": "is_gunu", "iliski": 2 },
+        { "metin": "You and Walter, friends or rivals?", "hedef": "walter", "iliski": 2 },
+        { "metin": "What song are you always humming?", "hedef": "sarki", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": ["There's my friend! Sit down, I'll heat the kettle on the forge. Best tea water in town, HA!", "Barista! I made something and I need you to tell me it's good."],
+      "secenekler": [
+        { "metin": "Show me what you made!", "hedef": "yeni_is", "iliski": 2 },
+        { "metin": "Tell me about the town.", "hedef": "kasaba", "iliski": 2 },
+        { "metin": "It's always fun here, Bruno.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": ["Twelve horseshoes for the travellers' horses. Each one a little smile of iron.", "A new hinge for Rosa's door. Third one this year. I think she breaks them on purpose so I'll visit."],
+      "secenekler": [
+        { "metin": "Hard work!", "iliski": 1 },
+        { "metin": "Can I try the hammer?", "hedef": "cekic", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "cekic",
+      "metinler": ["HA! Here. ...Careful. Careful! ...Well, that's not a horseshoe, that's a pancake. A good first pancake, though!"],
+      "secenekler": [{ "metin": "I'll stick to tea.", "iliski": 2 }]
+    },
+    {
+      "id": "neden",
+      "metinler": ["My grandfather said iron listens if you are patient and strong at the same time. I was strong. Patient I'm still learning."],
+      "secenekler": [{ "metin": "Sounds like brewing tea.", "iliski": 2 }]
+    },
+    {
+      "id": "walter",
+      "metinler": ["Walter? Best friend I have. We argue every day. Wood versus iron. He is wrong, of course, but I love him like a brother."],
+      "secenekler": [{ "metin": "I won't tell him you said that.", "iliski": 2 }]
+    },
+    {
+      "id": "sarki",
+      "metinler": ["An old forge song. Strike on one, breathe on two, sing on three. My father sang it. Now the anvil sings it with me."],
+      "secenekler": [{ "metin": "Teach me the words sometime.", "iliski": 2 }]
+    },
+    {
+      "id": "yeni_is",
+      "metinler": ["A tiny iron leaf. For your door. So people know it's the cafe even from far away. ...Well? Say it's good!"],
+      "secenekler": [{ "metin": "It's beautiful, Bruno!", "iliski": 3 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": ["Theo brought me honey for my sore throat. I roar so much I'm always hoarse. HA!", "Hana lent me a book on old swords. I read the pictures. Don't tell her."],
+      "secenekler": [
+        { "metin": "Ha! Your secret's safe.", "iliski": 2 },
+        { "metin": "Everyone looks after each other here.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Rain on the roof, fire in the forge. Best sound in the world. Stay a while and dry off!"],
+      "secenekler": [{ "metin": "Don't mind if I do.", "iliski": 2 }]
+    },
+    {
+      "id": "sabah",
+      "metinler": ["Morning! The fire takes an hour to wake up. Like me. HA!"],
+      "secenekler": [{ "metin": "Good morning, Bruno!", "iliski": 1 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Summer in a forge. I'm a roasted chestnut. An iced tea would save my life."],
+      "secenekler": [{ "metin": "I'll save you one.", "iliski": 2 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["Winter! Everyone comes to stand by my fire and pretend they need a nail. I like the company."],
+      "secenekler": [{ "metin": "I might need a nail too.", "iliski": 2 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}! I made iron lanterns for the square. Forty of them. My arms are noodles now."],
+      "secenekler": [
+        { "metin": "They look amazing!", "iliski": 2 },
+        { "metin": "Rest those noodles at the cafe.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "kalp4_at",
+      "metinler": ["Wait, wait. Take this. A little iron horse I made from the leftover scraps. For your counter. It holds the door open if you want."],
+      "secenekler": [
+        { "metin": "Bruno, it's adorable. Thank you!", "iliski": 3, "bayrak": "demir_at" },
+        { "metin": "I'll put it right by the register.", "iliski": 3, "bayrak": "demir_at" }
+      ]
+    },
+    {
+      "id": "kalp7_caydanlik",
+      "metinler": ["I've never told anyone, but my wife used to make rosehip tea every winter. Since she passed, I haven't had any. Then I tried yours. It tasted like her kitchen. Thank you, friend."],
+      "secenekler": [{ "metin": "I'll always have rosehip for you, Bruno.", "iliski": 5 }]
+    },
+    {
+      "id": "siparis",
+      "metinler": ["A {icecek}! A BIG one, if you have big cups!", "One {icecek}. Strong, like me. HA!"],
+      "secenekler": []
+    }
+  ]
+}

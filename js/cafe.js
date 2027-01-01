@@ -43,23 +43,24 @@ export function makeCup(cup) {
   return g;
 }
 
-function signTexture() {
+function signTexture(name) {
   const c = document.createElement('canvas');
   c.width = 1024; c.height = 160;
   const x = c.getContext('2d');
   x.fillStyle = '#4a3466'; x.fillRect(0, 0, 1024, 160);
   x.strokeStyle = '#e9c987'; x.lineWidth = 8; x.strokeRect(12, 12, 1000, 136);
   x.fillStyle = '#f4e6ff'; x.font = '500 84px Sora, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillText('Glory Lavender Brew', 512, 86, 940);
+  x.fillText(name, 512, 86, 940);
   const t = new T.CanvasTexture(c);
   t.colorSpace = T.SRGBColorSpace;
+  t.name = name;
   return t;
 }
 let signTex;
 
 let shellKey = '';
 function buildShell() {
-  const key = [S.cafe.lvl, S.cafe.floor, S.cafe.wall].join();
+  const key = [S.cafe.lvl, S.cafe.floor, S.cafe.wall, S.cafeName].join();
   if (key === shellKey) return; // moving furniture leaves the walls alone
   shellKey = key;
   const fades = sides.map(s => s.k);
@@ -134,7 +135,7 @@ function buildShell() {
     m.rotation.y = Math.PI / 2; m.position.set(s * w / 2, WALL_H + 0.1, zc);
     roof.add(m);
   }
-  signTex ||= signTexture();
+  if (signTex?.name !== S.cafeName) { signTex?.dispose(); signTex = signTexture(S.cafeName); }
   const sign = new T.Mesh(new T.BoxGeometry(5.2, 0.82, 0.1), [wood, wood, wood, wood, new T.MeshBasicMaterial({ map: signTex }), wood]);
   sign.position.set(0, WALL_H + 0.62, FRONT + 0.82); sign.castShadow = true;
   roof.add(sign);

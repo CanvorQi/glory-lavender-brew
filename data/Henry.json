@@ -1,0 +1,151 @@
+{
+  "karakter": "Henry",
+  "favoriIcecek": "Lemon Balm Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp5_siir", "oncelik": 82, "tekSeferlik": true, "kosul": { "minKalp": 5 } },
+    { "dugum": "kalp8_itiraf", "oncelik": 88, "tekSeferlik": true, "kosul": { "minKalp": 8 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "sabah", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "sabah" } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["Good day. Henry, teller. You are the proprietor of {kafe}, I believe. Your account is in excellent order. I checked. Twice. That is my job, not nosiness."],
+      "secenekler": [
+        { "metin": "Nice to meet you, Henry! Any financial advice?", "hedef": "tavsiye", "iliski": 3 },
+        { "metin": "You checked my account?", "hedef": "tanisma_hesap", "iliski": 1 },
+        { "metin": "Good day to you too.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_hesap",
+      "metinler": ["Professionally. Discreetly. With the greatest respect. ...It is a very tidy account. I admired it."],
+      "secenekler": [{ "metin": "Well, thank you, I suppose.", "iliski": 1 }]
+    },
+    {
+      "id": "tavsiye",
+      "metinler": ["Savings earn a little every day; loans cost a little more every day. Borrow only for things that earn money, like a fridge or a bigger room. Never for regret."],
+      "secenekler": [{ "metin": "Wise words. Thank you.", "iliski": 2 }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": ["Good day. How may the bank assist you?", "Ah. Hello. Please mind the queue. There is no queue. Still, mind it."],
+      "secenekler": [
+        { "metin": "Any financial advice?", "hedef": "tavsiye", "iliski": 2 },
+        { "metin": "Do you enjoy working here?", "hedef": "is", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": ["Ah, my favorite customer. Don't tell the others. There are only eleven, but still.", "Good day! The ledgers balance, the sun shines. A perfect day."],
+      "secenekler": [
+        { "metin": "What do you do after work?", "hedef": "aksam", "iliski": 2 },
+        { "metin": "Any news in town?", "hedef": "kasaba", "iliski": 2 },
+        { "metin": "Give me some money advice.", "hedef": "tavsiye", "iliski": 1 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": ["My friend! I wrote down a new verse last night. May I... no. Perhaps. Would you like to hear it?", "Ah, you're here. The day's accounts just improved considerably."],
+      "secenekler": [
+        { "metin": "Of course, read it to me!", "hedef": "siir", "iliski": 3 },
+        { "metin": "Tell me about the town.", "hedef": "kasaba", "iliski": 2 },
+        { "metin": "It's nice to see you, Henry.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "is",
+      "metinler": ["I enjoy order. Numbers never lie and never sulk. People, on the other hand... people are more interesting. Unfortunately."],
+      "secenekler": [{ "metin": "Interesting can be good.", "iliski": 2 }]
+    },
+    {
+      "id": "aksam",
+      "metinler": ["Soup at Rosa's inn. Then a book of poetry from Hana's library. Then bed at nine sharp. Please do not spread this wild lifestyle around."],
+      "secenekler": [
+        { "metin": "Poetry? I didn't expect that!", "hedef": "siir_gizli", "iliski": 2 },
+        { "metin": "Sounds peaceful.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "siir_gizli",
+      "metinler": ["Numbers are poems that forgot how to feel. I simply... remind them, sometimes. In private."],
+      "secenekler": [{ "metin": "That's lovely, Henry.", "iliski": 2 }]
+    },
+    {
+      "id": "siir",
+      "metinler": ["'A cup of gold, a little steam, / the ledger of the morning's dream. / Some count their coins, and some count none, / I count the cups beneath the sun.' ...Too much?"],
+      "secenekler": [
+        { "metin": "It's perfect. Can I hang it in the cafe?", "iliski": 3 },
+        { "metin": "Keep writing, Henry.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "kasaba",
+      "metinler": ["Melina deposited her largest sum yet. Don't tell anyone. I'm only telling you because I'm proud of her.", "Bruno tried to open an account with a horseshoe. I politely declined. He was delighted by the rejection."],
+      "secenekler": [
+        { "metin": "Ha! Your secrets are safe with me.", "iliski": 2 },
+        { "metin": "You care about everyone's savings.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Rain. Nobody visits the bank when it rains. I have reorganized the pens by length."],
+      "secenekler": [{ "metin": "Come to the cafe on your break.", "iliski": 2 }]
+    },
+    {
+      "id": "sabah",
+      "metinler": ["Good morning. The vault opens at eight precisely. I arrive at seven forty-five. Punctually early."],
+      "secenekler": [{ "metin": "Punctually early, I like that.", "iliski": 1 }]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring. Accounts open, flowers open. Even I open a window. Only slightly."],
+      "secenekler": [{ "metin": "Progress!", "iliski": 2 }]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn is for balancing the year. I find it deeply relaxing. Everyone else finds it deeply boring."],
+      "secenekler": [{ "metin": "I find it relaxing too.", "iliski": 2 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}. The bank closes early today by tradition. I will be standing near the festivities. Not dancing. Standing, with intent."],
+      "secenekler": [
+        { "metin": "Maybe you'll dance this year.", "iliski": 2 },
+        { "metin": "Stop by the cafe!", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "kalp5_siir",
+      "metinler": ["I... wrote something about your cafe. It's only a small poem. I folded it very precisely. Please read it later, not in front of me."],
+      "secenekler": [
+        { "metin": "I'll treasure it, Henry.", "iliski": 4, "bayrak": "henry_siir" },
+        { "metin": "Can't I read it now?", "hedef": "siir_utangac", "iliski": 2, "bayrak": "henry_siir" }
+      ]
+    },
+    {
+      "id": "siir_utangac",
+      "metinler": ["Absolutely not. My ears would turn red and the bank would lose all credibility."],
+      "secenekler": [{ "metin": "Later, then.", "iliski": 2 }]
+    },
+    {
+      "id": "kalp8_itiraf",
+      "metinler": ["I have run the numbers many times. The town had eleven accounts and no cafe. Now it has twelve accounts and a cafe, and everyone seems happier. I have concluded that you are the best thing that happened to this valley. That is not poetry. That is arithmetic."],
+      "secenekler": [{ "metin": "Henry... that's the nicest math I've ever heard.", "iliski": 5 }]
+    },
+    {
+      "id": "siparis",
+      "metinler": ["One {icecek}, please. Brewed for exactly the right amount of time, if possible.", "A {icecek}. I have budgeted for one treat today and this is it."],
+      "secenekler": []
+    }
+  ]
+}

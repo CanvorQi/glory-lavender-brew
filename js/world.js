@@ -1,4 +1,4 @@
-// Scene, assets, village layout, light and weather.
+﻿// Scene, assets, village layout, light and weather.
 import * as T from '../vendor/three.min.js';
 import { addBox, markRoad, isRoad, isBlocked, inRoom, HALF } from './nav.js';
 import { S } from './state.js';
@@ -9,7 +9,28 @@ export const scene = new T.Scene();
 export const camera = new T.PerspectiveCamera(42, 1, 0.1, 220);
 export let renderer;
 
-const skin = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); // people
+// People: anime cel shading (two light bands, a rim light) plus an inked outline
+const ramp = new T.DataTexture(new Uint8Array([135, 135, 135, 255, 225, 225, 225, 255]), 2, 1);
+ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.needsUpdate = true;
+const skin = new T.MeshToonMaterial({ vertexColors: true, side: T.DoubleSide, gradientMap: ramp });
+skin.onBeforeCompile = s => {
+  s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `
+    outgoingLight = min( outgoingLight, diffuseColor.rgb * 1.1 );
+    float facing = max( dot( normal, normalize( vViewPosition ) ), 0.0 );
+    outgoingLight += outgoingLight * smoothstep( 0.55, 0.75, 1.0 - facing ) * 0.25;
+    #include <opaque_fragment>`);
+};
+const ink = new T.MeshBasicMaterial({ vertexColors: true, color: 0x4a3838, side: T.BackSide });
+ink.onBeforeCompile = s => {
+  s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+    #ifdef USE_SKINNING
+      vec3 inkN = objectNormal;
+    #else
+      vec3 inkN = normal;
+    #endif
+    vec2 inkDir = ( projectionMatrix * vec4( normalize( normalMatrix * inkN ), 0.0 ) ).xy;
+    gl_Position.xy += normalize( inkDir + 1e-6 ) * 0.005 * clamp( 8.0 / gl_Position.w, 0.3, 1.0 ) * gl_Position.w;`);
+};
 const flat = F.surface(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
 const glass = new T.MeshLambertMaterial({ color: 0x33475a, emissive: 0xffb04a, emissiveIntensity: 0 }); // house windows
 const lamp = new T.MeshLambertMaterial({ color: 0xf7ecd6, emissive: 0xffc97a, emissiveIntensity: 0 });   // cafe lamps
@@ -21,7 +42,16 @@ const prefabs = {};
 export let clips = [];
 const characters = {};
 export const character = name => (characters[name] ||= loader.loadAsync(`models/characters/${name}.glb`).then(g => {
-  g.scene.traverse(o => { if (o.isMesh) { o.material = skin; o.castShadow = true; o.frustumCulled = false; } });
+  const meshes = [];
+  g.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
+  for (const o of meshes) {
+    o.material = skin; o.castShadow = true; o.frustumCulled = false;
+    const line = o.isSkinnedMesh ? new T.SkinnedMesh(o.geometry, ink) : new T.Mesh(o.geometry, ink);
+    if (o.isSkinnedMesh) line.bind(o.skeleton, o.bindMatrix);
+    line.name = o.name + '_ink'; line.frustumCulled = false;
+    line.position.copy(o.position); line.quaternion.copy(o.quaternion); line.scale.copy(o.scale);
+    o.parent.add(line);
+  }
   return g.scene;
 }));
 
@@ -75,7 +105,9 @@ function instances(name, list, shadow = true) {
 }
 
 // ---------- ground ----------
+export const PATHS = []; // for the map
 function path(points, width) {
+  PATHS.push(points);
   F.paint.path(points, width);
   for (let i = 1; i < points.length; i++) {
     const [x, z] = points[i], [px, pz] = points[i - 1], len = Math.hypot(x - px, z - pz);
@@ -90,51 +122,80 @@ export const PLACES = {
   bank: { x: -12.2, z: -2, name: 'Bank' },
   inn: { x: 12.6, z: -6.5, name: 'Inn' },
   mill: { x: -28, z: 19.2, name: 'Mill' },
+  hall: { x: -6.6, z: 51, name: 'Town Hall' },
+  library: { x: 8.4, z: 50, name: 'Library' },
 };
 export const PLOTS = Array.from({ length: 12 }, (_, i) => [-21.5 + (i % 4) * 2.4, 12.6 + Math.floor(i / 4) * 2.4]);
-export const EXITS = [[2, 40], [38, 2], [-40, 1]];
+export const EXITS = [[2, 64], [64, 2], [-64, 1]];
+export const SQUARE2 = [0, 52]; // the north square
 export let blades;
 const plotMeshes = [];
 
-function building(name, x, z, rot, scale, w, d, h = 7) {
+// Buildings you can walk into: the footprint and which interior it leads to
+export const DOORS = [];
+let grassMesh;
+// Inside a building the outdoors fades to a dark, warm room light
+export let inside = null;
+export const roomLight = new T.PointLight(0xffd9a0, 0, 22, 1.2);
+export function setInside(at) {
+  inside = at;
+  if (at) roomLight.position.set(at[0], 2.7, at[1]);
+}
+function building(name, x, z, rot, scale, w, d, h = 7, inside) {
   const g = prefab(name, scale);
   g.position.set(x, 0, z);
   g.rotation.y = rot * Math.PI / 180;
   scene.add(g);
-  if (w) { addBox(x, z, rot % 180 ? d : w, rot % 180 ? w : d, h); F.paint.bare(x, z, rot % 180 ? d : w, rot % 180 ? w : d); }
+  const bw = rot % 180 ? d : w, bd = rot % 180 ? w : d;
+  if (w) { addBox(x, z, bw, bd, h); F.paint.bare(x, z, bw, bd); }
+  if (inside) DOORS.push({ key: inside, x0: x - bw / 2, x1: x + bw / 2, z0: z - bd / 2, z1: z + bd / 2 });
   return g;
 }
 
 export function buildVillage() {
   const ground = new T.Mesh(new T.PlaneGeometry(260, 260).rotateX(-Math.PI / 2), F.groundMat);
   ground.receiveShadow = true;
-  scene.add(ground, F.makeGrass());
+  grassMesh = F.makeGrass();
+  scene.add(ground, grassMesh);
 
   F.paint.round(0, 0, 8.3); markRoad(0, 0, 6);
   path([[0, 0], [0, -11.8]], 3.2);
   path([[0, 0], [-10, -2]], 2.6);
   path([[0, 0], [12, -5.5]], 2.6);
-  path([[0, 0], [3, 14], [2, 41]], 2.8);
-  path([[0, 0], [16, 5], [38, 2]], 2.8);
-  path([[0, 0], [-12, 7], [-24, 8.5], [-40, 1]], 2.6);
+  path([[0, 0], [3, 14], [2, 41], [0.5, 46]], 2.8);
+  path([[0, 0], [16, 5], [38, 2], [64, 2]], 2.8);
+  path([[0, 0], [-12, 7], [-24, 8.5], [-40, 1], [-64, 1]], 2.6);
+  // North square
+  F.paint.round(...SQUARE2, 6.5); markRoad(...SQUARE2, 5);
+  path([[0, 57], [1, 64]], 2.6);
+  path([[-5, 52], [-7.2, 51]], 2); path([[5, 51], [7.8, 50]], 2);
+  path([[-4, 56], [-6.4, 57.6]], 1.8); path([[4, 56], [6.2, 57.4]], 1.8);
   path([[-24, 8.5], [-28, 19.5]], 2.2);
   path([[0, -11.4], [-10, -11.4], [-15, -14]], 1.8);
   path([[0, -11.4], [11, -11.4], [15, -14]], 1.8);
   path([[16, 5], [19, 14]], 2);
 
   // Buildings: model, x, z, rotation, scale, collider
-  building('Inn', 18.6, -6.5, -90, 2.5, 9.6, 8.6);
-  building('House_3', -15.6, -2, 90, 2.5, 4.8, 4.8);
-  building('House_1', 17, -20, -20, 2.5, 5.4, 6.4);
-  building('House_2', -17, -20, 25, 2.5, 5.6, 8);
-  building('Blacksmith', 22.5, 10.5, -90, 2.4, 9, 7.6);
-  building('Sawmill', 23, 22, -90, 2.4, 9.6, 7.4);
-  building('Stable', -11, 28.5, 180, 2.4, 11, 7.4);
-  building('Bell_Tower', -8.5, 13.2, 160, 2.3, 4, 4.6, 11);
-  building('House_4', -29, -9, 70, 2.5, 5, 5, 3.2);
-  building('House_2', 31, -13, -70, 2.5, 8, 5.6);
-  building('House_1', 12, 31, 200, 2.5, 5.4, 6.4);
-  const mill = building('Mill', -28, 25, 180, 2.5, 7.6, 6.4, 9);
+  building('Inn', 18.6, -6.5, -90, 2.5, 9.6, 8.6, 7, 'inn');
+  building('House_3', -15.6, -2, 90, 2.5, 4.8, 4.8, 7, 'bank');
+  building('House_1', 17, -20, -20, 2.5, 5.4, 6.4, 7, 'tailor');
+  building('House_2', -17, -20, 25, 2.5, 5.6, 8, 7, 'sophie');
+  building('Blacksmith', 22.5, 10.5, -90, 2.4, 9, 7.6, 7, 'forge');
+  building('Sawmill', 23, 22, -90, 2.4, 9.6, 7.4, 7, 'workshop');
+  building('Stable', -11, 28.5, 180, 2.4, 11, 7.4, 7, 'stable');
+  building('Bell_Tower', -8.5, 13.2, 160, 2.3, 4, 4.6, 11, 'tower');
+  building('House_4', -29, -9, 70, 2.5, 5, 5, 3.2, 'lab');
+  building('House_2', 31, -13, -70, 2.5, 8, 5.6, 7, 'melina');
+  building('House_1', 12, 31, 200, 2.5, 5.4, 6.4, 7, 'cabin');
+  const mill = building('Mill', -28, 25, 180, 2.5, 7.6, 6.4, 9, 'mill');
+  // North square
+  building('Inn', -12, 51, 90, 2.2, 8.4, 7.6, 7, 'hall');
+  building('House_3', 12, 50, -90, 2.9, 5.6, 5.6, 7, 'library');
+  building('House_4', 9.5, 60, -130, 2.5, 5, 5, 3.2, 'apiary');
+  building('House_1', -8.5, 60, 130, 2.5, 5.4, 6.4, 7, 'studio');
+  building('Bonfire_Lit', ...SQUARE2, 0, 2.4, 1.6, 1.6, 1.2);
+  for (const [x, z, r] of [[-3.6, 48, 60], [3.6, 48, -60], [0, 56.6, 180]]) building('Bench_2', x, z, r, 2.5, 1.7, 1, 1);
+  for (const [n, x, z, s, r = 0] of [['Crate', 13.4, 57.4, 3.6, 20], ['Crate', 13.9, 58.4, 3.6, 50], ['Barrel', -13.2, 56.4, 3.6], ['Cart', 6, 44.6, 2.4, 100]]) building(n, x, z, r, s, 0.9, 0.9, 1);
   mill.traverse(o => { if (o.name === 'Mill_Blades') blades = o; });
   building('Well', 0, 0, 20, 2.3, 2.4, 2.4, 1.2);
 
@@ -187,17 +248,20 @@ function scatter() {
     for (const [dx, dz] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) if (isBlocked(x + dx, z + dz) || isRoad(x + dx, z + dz)) return false;
     if (x > -10 - r && x < 10 + r && z < -9 && z > -26 - r) return false; // cafe plot
     if (x > -25 && x < -11 && z > 9 && z < 21) return false;             // farm
+    if (x > -20 && x < 20 && z > 42 && z < 68) return false;             // north square
     return Math.hypot(x, z) > 9.5 + r;
   };
+  const WALK = 63; // trees inside this radius can be bumped into
   const kinds = ['Oak', 'Pine', 'Blossom'], inner = kinds.map(() => []), outer = Array.from({ length: 24 }, () => []);
-  for (let i = 0; i < 330; i++) {
-    const a = rand() * Math.PI * 2, d = i < 60 ? 13 + rand() * 26 : 40 + rand() * 34;
+  for (let i = 0; i < 470; i++) {
+    const a = rand() * Math.PI * 2, d = i < 60 ? 13 + rand() * 26 : i < 260 ? 40 + rand() * 24 : 64 + rand() * 22;
     const x = Math.cos(a) * d, z = Math.sin(a) * d;
     if (EXITS.some(e => Math.abs(Math.atan2(e[1], e[0]) - Math.atan2(z, x)) < 0.07)) continue;
-    if (d < 43 && !free(x, z, 2)) continue;
+    if (d < WALK && !free(x, z, 2)) continue;
+    if (d >= WALK && x > -20 && x < 20 && z > 42 && z < 74) continue; // keep the view from the square open
     const pick = rand(), k = d < 43 ? (pick < 0.5 ? 0 : pick < 0.72 ? 1 : 2) : pick < 0.42 ? 0 : pick < 0.9 ? 1 : 2;
     const t = [x, z, rand() * 6.3, 0.8 + rand() * 0.42, 0, F.treeTint(kinds[k], rand())];
-    if (d < 43) { inner[k].push(t); addBox(x, z, 0.8, 0.8, 1); }
+    if (d < WALK) { inner[k].push(t); addBox(x, z, 0.8, 0.8, 1); }
     else outer[Math.floor(a / (Math.PI * 2) * 8) % 8 * 3 + k].push(t); // sectors, so unseen forest is culled
   }
   kinds.forEach((k, j) => {
@@ -207,8 +271,8 @@ function scatter() {
   const small = { Bush: [44, 0.8, 0.6], Daisy: [130, 1, 0.5], Bluebell: [90, 1, 0.5], Sunflower: [60, 1, 0.5], Rose: [90, 1, 0.5], Flowers_2: [120, 0.9, 0.5], Stone_1: [18, 0.2, 0.5], Stone_2: [18, 0.15, 0.4], Stone_3: [18, 0.15, 0.35], Mushroom: [22, 1, 0.6] };
   for (const [name, [n, s, v]] of Object.entries(small)) {
     const list = [];
-    for (let i = 0; i < n * 3 && list.length < n; i++) {
-      const x = (rand() - 0.5) * 84, z = (rand() - 0.5) * 84;
+    for (let i = 0; i < n * 5 && list.length < n * 1.8; i++) {
+      const x = (rand() - 0.5) * 120, z = (rand() - 0.5) * 120;
       if (free(x, z, 0.6)) list.push([x, z, rand() * 6.3, s + rand() * v]);
     }
     instances(name, list, name === 'Bush' || name.startsWith('Stone'));
@@ -280,7 +344,7 @@ const sun = new T.DirectionalLight(0xffffff, 2);
 const hemi = new T.HemisphereLight(0xffffff, 0x8a7a5a, 1);
 export const cafeLight = new T.PointLight(0xffc98a, 0, 16, 1.4);
 const squareLight = new T.PointLight(0xffb566, 0, 24, 1.5);
-let rain, rainPos, stars, shade = 1;
+let rain, rainPos, snow, snowPos, stars, shade = 1;
 const mix = (keys, h) => { // keys: [hour, hex|number]
   let i = 1;
   while (i < keys.length - 1 && keys[i][0] < h) i++;
@@ -299,7 +363,7 @@ function buildSky() {
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 110 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.04;
-  scene.add(sun, sun.target, hemi, cafeLight, squareLight);
+  scene.add(sun, sun.target, hemi, cafeLight, squareLight, roomLight);
   squareLight.position.set(0, 4.5, 0);
 
   const n = 900;
@@ -312,6 +376,11 @@ function buildSky() {
   g.setAttribute('position', new T.BufferAttribute(rainPos, 3));
   rain = new T.LineSegments(g, new T.LineBasicMaterial({ color: 0xcfe2f2, transparent: true, opacity: 0.5 }));
   rain.frustumCulled = false; rain.visible = false;
+  snowPos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) snowPos.set([Math.random() * 36 - 18, Math.random() * 16, Math.random() * 36 - 18], i * 3);
+  snow = new T.Points(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(snowPos, 3)), new T.PointsMaterial({ color: 0xffffff, size: 0.09, transparent: true, opacity: 0.9 }));
+  snow.frustumCulled = false; snow.visible = false;
+  scene.add(snow);
   const sp = new Float32Array(900);
   for (let i = 0; i < 300; i++) {
     const a = Math.random() * 6.3, e = Math.random() * 1.2 + 0.12;
@@ -326,7 +395,7 @@ export function updateSky(dt, focus, time) {
   shade += ((S.rain ? 0.55 : 1) - shade) * Math.min(1, dt * 0.8);
   const sky = mix(SKY, h).lerp(new T.Color(0x77838f), (1 - shade) * 1.1);
   scene.background.copy(sky); scene.fog.color.copy(sky);
-  scene.fog.far = 70 + 55 * (shade - 0.55) / 0.45;
+  scene.fog.near = 45; scene.fog.far = 70 + 55 * (shade - 0.55) / 0.45;
   sun.color.copy(mix(SUN, h));
   sun.intensity = mix(POWER, h) * shade;
   hemi.intensity = mix(AMB, h) * (0.65 + 0.35 * shade);
@@ -341,9 +410,26 @@ export function updateSky(dt, focus, time) {
   cafeLight.intensity = 10 + dark * 26; squareLight.intensity = dark * 30;
   stars.material.opacity = Math.max(0, dark - 0.2) * shade; stars.visible = dark > 0.2;
   stars.position.copy(focus);
+  grassMesh.visible = !inside; roomLight.intensity = inside ? 30 : 0;
+  if (inside) { // a closed room: no sky, no weather
+    const dim = new T.Color(0x211a16);
+    scene.background.copy(dim); scene.fog.color.copy(dim); scene.fog.near = 9; scene.fog.far = 26;
+    sun.intensity = 0.25; hemi.intensity = 1.1; stars.visible = false; rain.visible = snow.visible = false;
+    F.updateFlora(time, focus, camera.position, sun.position.clone().sub(sun.target.position), dim);
+    return;
+  }
 
-  rain.visible = S.rain;
-  if (S.rain) {
+  const snowy = S.rain && S.season === 3;
+  rain.visible = S.rain && !snowy; snow.visible = snowy;
+  if (snowy) {
+    snow.position.set(focus.x, 0, focus.z);
+    for (let i = 0; i < snowPos.length; i += 3) {
+      snowPos[i + 1] -= dt * 1.6;
+      snowPos[i] += Math.sin(time * 0.9 + i) * dt * 0.3;
+      if (snowPos[i + 1] < 0 || snowPos[i + 1] < 3 && inRoom(snowPos[i] + focus.x, snowPos[i + 2] + focus.z)) snowPos[i + 1] += 16;
+    }
+    snow.geometry.attributes.position.needsUpdate = true;
+  } else if (S.rain) {
     rain.position.set(focus.x, 0, focus.z);
     for (let i = 1; i < rainPos.length; i += 6) {
       rainPos[i] -= dt * 17; rainPos[i + 3] -= dt * 17;

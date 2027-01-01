@@ -9,6 +9,11 @@
     { "dugum": "aksam", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "aksam" } },
     { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
     { "dugum": "dedikodu", "oncelik": 10, "gunlukTek": true, "kosul": { "minKalp": 5 } },
+    { "dugum": "kalp7_terzi", "oncelik": 82, "tekSeferlik": true, "kosul": { "minKalp": 7 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
     { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
     { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
     { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
@@ -54,7 +59,8 @@
       ],
       "secenekler": [
         { "metin": "Did I do something to upset you?", "hedef": "barisma", "iliski": 3 },
-        { "metin": "Good luck with the work, Amelia.", "iliski": 1 }
+        { "metin": "Good luck with the work, Amelia.", "iliski": 1 },
+        { "metin": "Can I bring you anything?", "hedef": "soguk_teklif", "iliski": 1 }
       ]
     },
     {
@@ -72,6 +78,8 @@
         { "metin": "What's new in town?", "hedef": "haberler", "iliski": 2 },
         { "metin": "How's the shop doing?", "hedef": "dukkan", "iliski": 2 },
         { "metin": "New desserts are coming to the cafe, just so you know.", "hedef": "tatli", "iliski": 2 },
+        { "metin": "Any juicy gossip?", "hedef": "kasaba", "iliski": 1 },
+        { "metin": "Sewn anything strange lately?", "hedef": "garip", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -105,7 +113,9 @@
       "secenekler": [
         { "metin": "Go on, what happened?", "hedef": "haberler", "iliski": 2 },
         { "metin": "How's my apron coming along?", "hedef": "onluk_durum", "iliski": 2, "kosul": { "bayrakVar": "onluk_soz" } },
-        { "metin": "Seeing you always cheers me up.", "iliski": 2 }
+        { "metin": "Seeing you always cheers me up.", "iliski": 2 },
+        { "metin": "Any new stories?", "hedef": "kasaba", "iliski": 2 },
+        { "metin": "How is the shop?", "hedef": "is_gunu", "iliski": 1 }
       ]
     },
     {
@@ -158,6 +168,112 @@
       "secenekler": [
         { "metin": "It's not too late. Let's organize a theater night in town!", "iliski": 5, "bayrak": "tiyatro_fikri" },
         { "metin": "Thank you for sharing that with me.", "iliski": 4 }
+      ]
+    },
+    {
+      "id": "soguk_teklif",
+      "metinler": ["That's kind of you. A {favori} and a little quiet would do wonders."],
+      "secenekler": [{ "metin": "I'll have one waiting for you.", "iliski": 2 }]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": [
+        "Three hems, two zippers and a wedding veil. And it isn't even noon!",
+        "Slow day. I've sorted my buttons by color twice."
+      ],
+      "secenekler": [
+        { "metin": "What's the strangest thing you've ever sewn?", "hedef": "garip", "iliski": 2 },
+        { "metin": "Don't work too hard, Amelia.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "garip",
+      "metinler": ["A tiny coat for Conrad's cat. He swore me to secrecy. Oops."],
+      "secenekler": [
+        { "metin": "My lips are sealed.", "iliski": 2 },
+        { "metin": "Conrad has a cat?!", "hedef": "garip_kedi", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "garip_kedi",
+      "metinler": ["A fat ginger one called Captain. He rides on the boat. Don't you dare tell Conrad I told you!"],
+      "secenekler": [{ "metin": "Not a word.", "iliski": 1 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": [
+        "Walter smiled yesterday. Well, his mustache moved. I'm counting it.",
+        "Sophie's students made me a thank-you card. The glue is still on my sleeve.",
+        "Stefan bought a new hat. He says it's for the sun. I say it's for someone."
+      ],
+      "secenekler": [
+        { "metin": "You notice everything, Amelia.", "iliski": 1 },
+        { "metin": "Tell me more!", "hedef": "kasaba_daha", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kasaba_daha",
+      "metinler": ["Oh no, darling, a lady keeps a few stories for tomorrow. Come back and I will tell you."],
+      "secenekler": [{ "metin": "I'll be back.", "iliski": 1 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Summer, darling! Linen, linen, linen. Everyone wants something light and my shop is an oven. Is it cooler at {kafe}?"],
+      "secenekler": [
+        { "metin": "Come in, I'll make you an iced tea.", "iliski": 2 },
+        { "metin": "Maybe a fan would help?", "hedef": "yaz_vantilator", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yaz_vantilator",
+      "metinler": ["A fan! And have my patterns fly all over the street? You are sweet, but no."],
+      "secenekler": [{ "metin": "Iced tea it is, then.", "iliski": 1 }]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn means wool and velvet, and everyone suddenly remembering their coats have holes. My favorite kind of busy."],
+      "secenekler": [
+        { "metin": "Any advice for a cozy cafe?", "hedef": "sonbahar_tavsiye", "iliski": 2 },
+        { "metin": "Good luck with all the mending.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "sonbahar_tavsiye",
+      "metinler": ["Cushions, darling! Warm colors, a soft chair in every corner. People stay longer where their knees are warm."],
+      "secenekler": [{ "metin": "I'll add some armchairs.", "iliski": 2 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["Brr! My fingers are too cold to hold a needle. I came out for a walk and I regret every step."],
+      "secenekler": [
+        { "metin": "There's a warm seat at the cafe.", "iliski": 2 },
+        { "metin": "Do you want to borrow my scarf?", "hedef": "kis_atki", "iliski": 3 }
+      ]
+    },
+    {
+      "id": "kis_atki",
+      "metinler": ["Oh, you! I'll knit you a better one in return. Lavender, of course."],
+      "secenekler": [{ "metin": "I'll hold you to that.", "iliski": 1 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}! I've been sewing decorations all week. Don't you dare say they're crooked. Is the cafe ready for the crowd?"],
+      "secenekler": [
+        { "metin": "Ready and waiting!", "iliski": 2 },
+        { "metin": "Send me some customers if you can.", "hedef": "fest_yardim", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "fest_yardim",
+      "metinler": ["I'll send every lady on the square your way. You'll thank me tonight."],
+      "secenekler": [{ "metin": "I always do.", "iliski": 1 }]
+    },
+    {
+      "id": "kalp7_terzi",
+      "metinler": ["Close your eyes. ...Alright, open them! An apron with {kafe} embroidered right on the pocket. Every stitch by hand. Don't cry, you'll stain it!"],
+      "secenekler": [
+        { "metin": "Amelia, it's perfect. Thank you!", "iliski": 4, "bayrak": "onluk_hediye" },
+        { "metin": "I'll wear it every single day.", "iliski": 4, "bayrak": "onluk_hediye" }
       ]
     },
     {

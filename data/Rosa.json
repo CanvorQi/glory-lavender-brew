@@ -1,0 +1,154 @@
+{
+  "karakter": "Rosa",
+  "favoriIcecek": "Chamomile Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp5_oda", "oncelik": 82, "tekSeferlik": true, "kosul": { "minKalp": 5 } },
+    { "dugum": "kalp8_mektup", "oncelik": 88, "tekSeferlik": true, "kosul": { "minKalp": 8 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "gece", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "gece" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["Well, look who finally came in! You're the one from {kafe}, aren't you? I'm Rosa. I run this inn, I feed the travellers and I know everything that walks through that door."],
+      "secenekler": [
+        { "metin": "Nice to meet you, Rosa! Do you get many travellers?", "hedef": "tanisma_gezgin", "iliski": 3 },
+        { "metin": "Are we competitors, then?", "hedef": "tanisma_rakip", "iliski": 1 },
+        { "metin": "Just looking around, thanks.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_gezgin",
+      "metinler": ["Merchants, pilgrims, lost poets. They all ask the same thing: where can I get a good cup of tea? Now I finally have an answer for them."],
+      "secenekler": [{ "metin": "Send them my way!", "iliski": 2 }]
+    },
+    {
+      "id": "tanisma_rakip",
+      "metinler": ["Ha! I serve soup and beds, sweetheart. You serve tea and smiles. If anything, we're neighbors who send each other customers."],
+      "secenekler": [{ "metin": "Then let's be good neighbors.", "iliski": 2 }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": ["Oh, hello! Mind the wet floor, I just mopped.", "Come in, come in. Don't let the cold in with you."],
+      "secenekler": [
+        { "metin": "How's business at the inn?", "hedef": "is_gunu", "iliski": 2 },
+        { "metin": "Who's staying here at the moment?", "hedef": "misafir", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": ["There's my favorite cafe keeper! Sit, sit. Well, not on that chair, it wobbles.", "Sweetheart! You look tired. Are they working you to the bone over there?"],
+      "secenekler": [
+        { "metin": "Any interesting guests lately?", "hedef": "misafir", "iliski": 2 },
+        { "metin": "What's the gossip around town?", "hedef": "kasaba", "iliski": 2 },
+        { "metin": "Do you have a secret recipe?", "hedef": "tarif", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": ["My dear! I saved you the warmest seat by the fire.", "There you are! I was just telling a guest about your cafe. Again."],
+      "secenekler": [
+        { "metin": "Tell me about the guests!", "hedef": "misafir", "iliski": 2 },
+        { "metin": "How did you come to run the inn?", "hedef": "gecmis", "iliski": 2 },
+        { "metin": "It's always good to see you, Rosa.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": ["Two rooms full, one guest who snores like a bear, and soup for twenty. A good day!", "Quiet today. I've polished every spoon in the house. Twice."],
+      "secenekler": [
+        { "metin": "You must be exhausted.", "hedef": "yorgun", "iliski": 2 },
+        { "metin": "Sounds like a good day.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yorgun",
+      "metinler": ["Exhausted? Sweetheart, I'm an innkeeper. I was born tired and I'll die happy. But a {favori} at your place would not hurt."],
+      "secenekler": [{ "metin": "It's on the house next time.", "iliski": 3 }]
+    },
+    {
+      "id": "misafir",
+      "metinler": ["A wandering poet is staying in room two. He wrote a poem about your lavender tea. It rhymes 'lavender' with 'never ender'. Bless him.", "A merchant from the coast asked if your cafe sells rosehip tea. I told him: if it doesn't yet, it will."],
+      "secenekler": [
+        { "metin": "Ha! I'd love to read that poem.", "iliski": 2 },
+        { "metin": "Good to know what travellers want.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kasaba",
+      "metinler": ["Bruno and Walter argued over who makes the better hinge. I told them both to fix my door and we'd see. It's still broken.", "Henry from the bank comes in every evening, orders soup and reads poetry when he thinks nobody's looking."],
+      "secenekler": [
+        { "metin": "Your inn is the heart of town.", "iliski": 2 },
+        { "metin": "Nothing gets past you, does it?", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tarif",
+      "metinler": ["My soup? Patience, a little sage and never, ever telling anyone the rest. But I'll tell you this: a pinch of chamomile in the pot calms even the grumpiest guest."],
+      "secenekler": [{ "metin": "I'll remember that for the cafe.", "iliski": 2 }]
+    },
+    {
+      "id": "gecmis",
+      "metinler": ["My mother ran it, and her mother before her. I wanted to leave and see the world. Then I realized the world comes here, one traveller at a time, and tells me all about itself."],
+      "secenekler": [{ "metin": "That's a beautiful way to see it.", "iliski": 3 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Rain! Every traveller on the road is heading for my door right now. Wet boots, wet dogs, wet everything. I love it."],
+      "secenekler": [
+        { "metin": "Send the thirsty ones to me.", "iliski": 2 },
+        { "metin": "Need a hand with the mopping?", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "gece",
+      "metinler": ["Still up? The guests are asleep, the fire is low... this is my hour. Just me and a cup of {favori}."],
+      "secenekler": [{ "metin": "Enjoy it, you've earned it.", "iliski": 2 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["Winter is the inn's season. Nobody wants to travel, so whoever comes stays for weeks. It's like having a big, odd family."],
+      "secenekler": [{ "metin": "That sounds lovely.", "iliski": 2 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Summer! Every room booked, windows open, and the whole inn smells of the lavender from your fields. I should charge extra for that."],
+      "secenekler": [{ "metin": "I'll take a cut!", "iliski": 2 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}! Every bed is taken and I've got people sleeping in the hayloft. Pray for me, sweetheart."],
+      "secenekler": [
+        { "metin": "I'll keep the tea flowing for your guests.", "iliski": 3 },
+        { "metin": "Good luck, Rosa!", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kalp5_oda",
+      "metinler": ["Listen. If you ever work too late to walk home, you sleep here. No charge. That's not an offer, it's an order."],
+      "secenekler": [
+        { "metin": "Rosa, that's so kind. Thank you.", "iliski": 4, "bayrak": "ucretsiz_oda" },
+        { "metin": "Yes, ma'am!", "iliski": 4, "bayrak": "ucretsiz_oda" }
+      ]
+    },
+    {
+      "id": "kalp8_mektup",
+      "metinler": ["A guest left a letter for you at the desk. From a traveller you served months ago. It says your tea was the warmest thing on the whole road. I may have read it. I may have cried. Here, take it. And some chamomile from my garden."],
+      "secenekler": [{ "metin": "Thank you, Rosa. For everything.", "iliski": 5, "esya": "Chamomile", "esyaAdet": 3 }]
+    },
+    {
+      "id": "siparis",
+      "metinler": ["One {icecek}, sweetheart, and take your time. I'm on a break from my own customers!", "A {icecek}, please. Don't tell my guests I drink tea somewhere else."],
+      "secenekler": []
+    }
+  ]
+}

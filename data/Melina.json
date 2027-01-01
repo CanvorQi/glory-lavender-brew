@@ -8,6 +8,11 @@
     { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
     { "dugum": "sabah", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "sabah" } },
     { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
+    { "dugum": "kalp6_sepet", "oncelik": 84, "tekSeferlik": true, "kosul": { "minKalp": 6 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
     { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
     { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
     { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
@@ -52,6 +57,7 @@
       "secenekler": [
         { "metin": "How's the market today?", "hedef": "pazar", "iliski": 3 },
         { "metin": "Can I help you?", "hedef": "yardim", "iliski": 3 },
+        { "metin": "What's fresh today?", "hedef": "soguk_teklif", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -70,6 +76,8 @@
         { "metin": "Business is going well!", "hedef": "isler_iyi", "iliski": 2 },
         { "metin": "How are you always so energetic?", "hedef": "enerji", "iliski": 2 },
         { "metin": "Give me some market advice.", "hedef": "pazar", "iliski": 1 },
+        { "metin": "How is business today?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "Who came by the stall today?", "hedef": "kasaba", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -92,7 +100,9 @@
       "secenekler": [
         { "metin": "How's our partnership going?", "hedef": "ortaklik_durum", "iliski": 2, "kosul": { "bayrakVar": "ortak" } },
         { "metin": "Tell me a little about your dreams.", "hedef": "hayal_tekrar", "iliski": 2, "kosul": { "bayrakVar": "hayal_anlatti" } },
-        { "metin": "Chatting with you is always a pleasure.", "iliski": 2 }
+        { "metin": "Chatting with you is always a pleasure.", "iliski": 2 },
+        { "metin": "Any market news?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "Who's your best customer?", "hedef": "musteri", "iliski": 2 }
       ]
     },
     {
@@ -137,6 +147,99 @@
       "secenekler": [
         { "metin": "Not crazy at all. I'll be right there with you.", "iliski": 5, "bayrak": "hayal_anlatti" },
         { "metin": "Come next to the cafe, we'll grow together!", "iliski": 5, "bayrak": "hayal_anlatti" }
+      ]
+    },
+    {
+      "id": "soguk_teklif",
+      "metinler": ["Everything! But the mint is the star today. Tell your customers!"],
+      "secenekler": [{ "metin": "Will do.", "iliski": 1 }]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": [
+        "Sold out of apples by nine! Now I am just selling conversation.",
+        "Slow morning. I've polished every apple twice."
+      ],
+      "secenekler": [
+        { "metin": "What's the secret to good prices?", "hedef": "fiyat", "iliski": 2 },
+        { "metin": "Keep it up!", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "fiyat",
+      "metinler": ["Watch the market every day, neighbor. When everyone sells, you buy. When everyone wants it, you sell. Easy as pie!"],
+      "secenekler": [{ "metin": "Easy as pie.", "iliski": 1 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": [
+        "Stefan bought turnips from me. He grows turnips! I think he just wanted to chat.",
+        "Conrad traded me a fish for a bag of onions. Best deal of my week.",
+        "Sophie brings her class to practice counting with my fruit. Great for business!"
+      ],
+      "secenekler": [
+        { "metin": "The whole town passes by your stall!", "iliski": 1 },
+        { "metin": "Who's your best customer?", "hedef": "musteri", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "musteri",
+      "metinler": ["You, of course! Well, you and Amelia. She buys one lemon and stays an hour."],
+      "secenekler": [{ "metin": "Ha! That sounds like her.", "iliski": 1 }]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring greens are in! Mint, lemon balm, baby lettuce. My stall smells like a garden party!"],
+      "secenekler": [
+        { "metin": "Mint is on my seasonal menu!", "iliski": 2 },
+        { "metin": "What sells best in spring?", "hedef": "bahar_satis", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "bahar_satis",
+      "metinler": ["Anything fresh and green! People ate potatoes all winter, they are starving for color."],
+      "secenekler": [{ "metin": "Good tip!", "iliski": 1 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Summer, neighbor! Fruit everywhere, customers everywhere, and I'm melting right along with the strawberries!"],
+      "secenekler": [
+        { "metin": "Come cool off at the cafe.", "iliski": 2 },
+        { "metin": "Should I sell iced tea at your stall?", "hedef": "yaz_ortak", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "yaz_ortak",
+      "metinler": ["Ooh, a summer partnership! You brew, I sell, we both get rich. Well, richer."],
+      "secenekler": [{ "metin": "Let's think about it.", "iliski": 1 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["Winter is slow for a greengrocer. Cabbages, carrots and a lot of standing around rubbing my hands."],
+      "secenekler": [
+        { "metin": "Come warm up with a linden tea.", "iliski": 2 },
+        { "metin": "Do you ever close the stall?", "hedef": "kis_kapanis", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kis_kapanis",
+      "metinler": ["Close? And miss all the gossip? Never!"],
+      "secenekler": [{ "metin": "Of course not.", "iliski": 1 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}! Best sales day of the season! I've got three crates of extra stock and zero regrets."],
+      "secenekler": [
+        { "metin": "Send the hungry ones my way!", "iliski": 2 },
+        { "metin": "You're a born merchant.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "kalp6_sepet",
+      "metinler": ["Here, I put a little basket together for you. The best of the season, straight from my stall. No, put your purse away, neighbor! Partners don't pay."],
+      "secenekler": [
+        { "metin": "Melina, thank you!", "iliski": 4, "esya": "Rosehip", "esyaAdet": 3 },
+        { "metin": "The next round is on me at the cafe.", "iliski": 4, "esya": "Rosehip", "esyaAdet": 3 }
       ]
     },
     {

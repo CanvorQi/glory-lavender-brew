@@ -8,6 +8,12 @@
     { "dugum": "kalp9_tekne", "oncelik": 90, "tekSeferlik": true, "kosul": { "minKalp": 9 } },
     { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
     { "dugum": "gece", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "gece", "minKalp": 3 } },
+    { "dugum": "kalp5_balik", "oncelik": 82, "tekSeferlik": true, "kosul": { "minKalp": 5 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "sonbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "sonbahar" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
     { "dugum": "selam_soguk", "kosul": { "maxKalp": 2 } },
     { "dugum": "selam_orta", "kosul": { "minKalp": 3, "maxKalp": 6 } },
     { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
@@ -41,6 +47,7 @@
       "secenekler": [
         { "metin": "How was the catch today?", "hedef": "av", "iliski": 2 },
         { "metin": "The wind is harsh, aren't you cold?", "hedef": "ruzgar", "iliski": 2 },
+        { "metin": "Do you need anything?", "hedef": "soguk_teklif", "iliski": 1 },
         { "metin": "I'll leave you be." }
       ]
     },
@@ -68,6 +75,8 @@
         { "metin": "Why do you love the sea so much?", "hedef": "deniz_sev", "iliski": 2 },
         { "metin": "Would you teach me to fish?", "hedef": "ogret", "iliski": 2 },
         { "metin": "You're in a good mood today.", "hedef": "keyif", "iliski": 1 },
+        { "metin": "How was the sea today?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "What do you think of the townsfolk?", "hedef": "kasaba", "iliski": 1 },
         { "metin": "Goodbye." }
       ]
     },
@@ -95,7 +104,9 @@
       "secenekler": [
         { "metin": "When will I see your boat?", "hedef": "tekne_davet", "iliski": 2, "kosul": { "bayrakVar": "tekne_soz" } },
         { "metin": "You didn't used to be this chatty!", "hedef": "degisim", "iliski": 2 },
-        { "metin": "It's good to see you, Conrad.", "iliski": 2 }
+        { "metin": "It's good to see you, Conrad.", "iliski": 2 },
+        { "metin": "Any luck out there today?", "hedef": "is_gunu", "iliski": 1 },
+        { "metin": "Who do you get along with in town?", "hedef": "kasaba", "iliski": 2 }
       ]
     },
     {
@@ -143,6 +154,102 @@
       "secenekler": [
         { "metin": "Call it Lavender. A little piece of field out at sea.", "iliski": 5, "bayrak": "tekne_soz" },
         { "metin": "Name it after your father.", "iliski": 5, "bayrak": "tekne_soz" }
+      ]
+    },
+    {
+      "id": "soguk_teklif",
+      "metinler": ["No. ...Maybe tea. Strong."],
+      "secenekler": [{ "metin": "One strong tea, coming up.", "iliski": 2 }]
+    },
+    {
+      "id": "is_gunu",
+      "metinler": [
+        "Three fish. One was small. Threw it back.",
+        "Nets are dry. Boat is clean. Nothing to do. Bad."
+      ],
+      "secenekler": [
+        { "metin": "Why did you throw it back?", "hedef": "geri", "iliski": 2 },
+        { "metin": "Tomorrow will be better.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "geri",
+      "metinler": ["Let it grow. Come back next year. Patience. Same as your plants."],
+      "secenekler": [{ "metin": "Good thinking.", "iliski": 1 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": [
+        "Walter fixed my boat. Didn't charge me. Stubborn man.",
+        "The painter stares at my boat. I let him.",
+        "Stefan and me. We don't talk. We nod. That's enough."
+      ],
+      "secenekler": [
+        { "metin": "Sounds like friendship.", "iliski": 2 },
+        { "metin": "You keep an eye on everyone.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring. The fish come back to the shallows. So do I."],
+      "secenekler": [
+        { "metin": "You seem happier.", "hedef": "bahar_mutlu", "iliski": 2 },
+        { "metin": "Good fishing.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "bahar_mutlu",
+      "metinler": ["Hm. The ice is gone. Hard to stay grumpy when the sea sparkles."],
+      "secenekler": [{ "metin": "I'll remember that.", "iliski": 1 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Too hot on the water. The fish hide deep. So do I, at noon. In your cafe."],
+      "secenekler": [
+        { "metin": "You're always welcome.", "iliski": 2 },
+        { "metin": "Want your linden iced?", "hedef": "yaz_buz", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "yaz_buz",
+      "metinler": ["Iced linden? ...Fine. Once. Don't make a habit of it."],
+      "secenekler": [{ "metin": "Just once.", "iliski": 2 }]
+    },
+    {
+      "id": "sonbahar",
+      "metinler": ["Autumn storms. Nets torn twice this week. Mending all evening."],
+      "secenekler": [
+        { "metin": "Amelia could help with the nets.", "hedef": "sonbahar_ag", "iliski": 2 },
+        { "metin": "A tough season.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "sonbahar_ag",
+      "metinler": ["Amelia? She'd sew lace on them. ...Actually, not a bad idea."],
+      "secenekler": [{ "metin": "Fancy nets.", "iliski": 1 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["Winter sea. Grey, cold, honest. I go out anyway. Someone has to."],
+      "secenekler": [
+        { "metin": "Be careful out there.", "iliski": 2 },
+        { "metin": "Come by for something hot afterwards.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}. Too many people. Too much noise. ...Save me a seat in the corner."],
+      "secenekler": [
+        { "metin": "The corner seat is yours.", "iliski": 3 },
+        { "metin": "Come on, enjoy it a little!", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "kalp5_balik",
+      "metinler": ["Here. No, it's not a fish, don't look at me like that. Dried linden. From my father's tree by the harbor. Brew it. Tell me if it's good."],
+      "secenekler": [
+        { "metin": "I'll brew it right away.", "iliski": 3, "esya": "Linden", "esyaAdet": 3 },
+        { "metin": "Thank you, Conrad. That means a lot.", "iliski": 4, "esya": "Linden", "esyaAdet": 3 }
       ]
     },
     {

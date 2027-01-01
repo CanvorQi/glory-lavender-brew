@@ -1,0 +1,146 @@
+{
+  "karakter": "Theo",
+  "favoriIcecek": "Linden Tea",
+  "girisler": [
+    { "dugum": "tanisma", "oncelik": 100, "tekSeferlik": true, "kosul": { "ilkKez": true } },
+    { "dugum": "kalp4_bal", "oncelik": 80, "tekSeferlik": true, "kosul": { "minKalp": 4 } },
+    { "dugum": "kalp7_kovan", "oncelik": 86, "tekSeferlik": true, "kosul": { "minKalp": 7 } },
+    { "dugum": "festival", "oncelik": 40, "gunlukTek": true, "kosul": { "festival": true } },
+    { "dugum": "yagmur", "oncelik": 30, "gunlukTek": true, "kosul": { "hava": "yagmur" } },
+    { "dugum": "sabah", "oncelik": 20, "gunlukTek": true, "kosul": { "zaman": "sabah" } },
+    { "dugum": "ilkbahar", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "ilkbahar" } },
+    { "dugum": "yaz", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "yaz" } },
+    { "dugum": "kis", "oncelik": 25, "gunlukTek": true, "kosul": { "mevsim": "kis" } },
+    { "dugum": "selam_soguk", "kosul": { "maxKalp": 3 } },
+    { "dugum": "selam_orta", "kosul": { "minKalp": 4, "maxKalp": 6 } },
+    { "dugum": "selam_sicak", "kosul": { "minKalp": 7 } }
+  ],
+  "dugumler": [
+    {
+      "id": "tanisma",
+      "metinler": ["Oh... hello. Sorry, I was listening to the bees. They said someone new was coming. I'm Theo. I keep the hives up here by the north square."],
+      "secenekler": [
+        { "metin": "The bees told you about me?", "hedef": "tanisma_ari", "iliski": 3 },
+        { "metin": "Do you sell honey?", "hedef": "tanisma_bal", "iliski": 2 },
+        { "metin": "Nice to meet you, Theo.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tanisma_ari",
+      "metinler": ["In a way. They've been visiting your lavender rows. They came back very happy. Happy bees, happy honey."],
+      "secenekler": [{ "metin": "Then they're always welcome.", "iliski": 2 }]
+    },
+    {
+      "id": "tanisma_bal",
+      "metinler": ["A little. Mostly I give it away. Honey tastes better when it's shared. Like tea, I think."],
+      "secenekler": [{ "metin": "I couldn't agree more.", "iliski": 2 }]
+    },
+    {
+      "id": "selam_soguk",
+      "metinler": ["Mm? Oh, hello.", "Hi... careful, there's a bee on your shoulder. No, it's fine. She likes you."],
+      "secenekler": [
+        { "metin": "How are the bees today?", "hedef": "arilar", "iliski": 2 },
+        { "metin": "Is it hard, keeping bees?", "hedef": "zor", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_orta",
+      "metinler": ["Oh, it's you. The bees hummed a little louder just now.", "Hello, friend. Sit with me a moment. The sun is nice here."],
+      "secenekler": [
+        { "metin": "How are the bees?", "hedef": "arilar", "iliski": 2 },
+        { "metin": "What do you think of the town?", "hedef": "kasaba", "iliski": 2 },
+        { "metin": "Why bees?", "hedef": "neden", "iliski": 2 },
+        { "metin": "Goodbye." }
+      ]
+    },
+    {
+      "id": "selam_sicak",
+      "metinler": ["There you are. I was hoping you'd come by. The bees were too.", "Friend! I found a new flower field past the trees. I'll show you one day."],
+      "secenekler": [
+        { "metin": "Tell me about the flower field.", "hedef": "tarla", "iliski": 2 },
+        { "metin": "How's the honey this season?", "hedef": "arilar", "iliski": 2 },
+        { "metin": "It's peaceful here with you.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "arilar",
+      "metinler": ["Busy. The queen is in a mood, so everyone's on their best behaviour.", "Sleepy. They've been on the linden trees all morning. Who could blame them?"],
+      "secenekler": [
+        { "metin": "Ha! Sounds like a royal court.", "iliski": 1 },
+        { "metin": "Say hello to them for me.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "zor",
+      "metinler": ["Only if you hurry. Bees don't like hurry. Slow hands, calm breath. Like pouring tea, maybe."],
+      "secenekler": [{ "metin": "I'll try to be slower.", "iliski": 2 }]
+    },
+    {
+      "id": "neden",
+      "metinler": ["When I was a child, I was scared of everything. Then a bee landed on my hand and just... sat there. Didn't sting. I decided to be more like that bee."],
+      "secenekler": [{ "metin": "That's a lovely reason.", "iliski": 3 }]
+    },
+    {
+      "id": "kasaba",
+      "metinler": ["Bruno is very loud, but the bees like him. They know a kind heart when they hear one.", "Hana reads to me sometimes. Books about the sea. I fall asleep, she pretends not to notice."],
+      "secenekler": [
+        { "metin": "You see the good in everyone.", "iliski": 2 },
+        { "metin": "Ha! Sounds peaceful.", "iliski": 1 }
+      ]
+    },
+    {
+      "id": "tarla",
+      "metinler": ["Wild thyme and clover, as far as you can see. The honey from there tastes like a summer holiday. I'll bring you a jar."],
+      "secenekler": [{ "metin": "I'd love that, Theo.", "iliski": 2 }]
+    },
+    {
+      "id": "yagmur",
+      "metinler": ["Rain. The bees stay home and so do I. We listen to it together."],
+      "secenekler": [{ "metin": "That sounds cozy.", "iliski": 2 }]
+    },
+    {
+      "id": "sabah",
+      "metinler": ["Good morning. The first bees leave at sunrise. I like to wave them off."],
+      "secenekler": [{ "metin": "Good morning, Theo.", "iliski": 1 }]
+    },
+    {
+      "id": "ilkbahar",
+      "metinler": ["Spring! The hives are waking up. Everything smells like blossom and everyone's in a hurry. Even the bees."],
+      "secenekler": [{ "metin": "Especially the bees.", "iliski": 2 }]
+    },
+    {
+      "id": "yaz",
+      "metinler": ["Summer is honey season. My hands are sticky from morning to night. Don't shake them."],
+      "secenekler": [{ "metin": "I'll wave instead.", "iliski": 2 }]
+    },
+    {
+      "id": "kis",
+      "metinler": ["In winter the bees huddle together to stay warm. I think people should do that more. At your cafe, maybe."],
+      "secenekler": [{ "metin": "The cafe is always warm.", "iliski": 2 }]
+    },
+    {
+      "id": "festival",
+      "metinler": ["{festival}. I brought honey cakes for everyone. The bees helped. Well, they made the honey. I did the rest."],
+      "secenekler": [
+        { "metin": "Save me one!", "iliski": 2 },
+        { "metin": "That's very generous.", "iliski": 2 }
+      ]
+    },
+    {
+      "id": "kalp4_bal",
+      "metinler": ["I brought you something. It's not honey, I'm still waiting for the jars. It's linden, the bees' favorite. Brew it with a slow hand."],
+      "secenekler": [{ "metin": "Thank you, Theo. I will.", "iliski": 3, "esya": "Linden", "esyaAdet": 3 }]
+    },
+    {
+      "id": "kalp7_kovan",
+      "metinler": ["I'm going to set up a hive near your fields. The bees already visit every day anyway. Your herbs will grow stronger and my honey will taste like your tea. Is that alright?"],
+      "secenekler": [{ "metin": "Nothing would make me happier.", "iliski": 5, "bayrak": "kovan_kafe" }]
+    },
+    {
+      "id": "siparis",
+      "metinler": ["A {icecek}, please. No hurry.", "Could I have a {icecek}? I'll drink it slowly, like the bees would."],
+      "secenekler": []
+    }
+  ]
+}
